@@ -1,0 +1,517 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 77;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		54FD335C62D13D20E916A2A0 /* ProjectSmokeTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8F43B4781DF18AE07D0DC7D3 /* ProjectSmokeTests.swift */; };
+		B1969A325B4E49853FDF0992 /* Metal.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 830356D4B2B93A1E229D5FCD /* Metal.framework */; };
+		D38B130A68A0508480CBEA98 /* HesaiViewerUITests.swift in Sources */ = {isa = PBXBuildFile; fileRef = D46963CB8BBF403C1071A279 /* HesaiViewerUITests.swift */; };
+		E5D7A9D9E065F8A3B22915B1 /* MetalKit.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 90BF813899A9884023A03E21 /* MetalKit.framework */; };
+/* End PBXBuildFile section */
+
+/* Begin PBXContainerItemProxy section */
+		5D2740606205C8FD9195F08D /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = F49E2B9F56ECB813B92BF534 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = 19D9746609E66F04A69DBFF6;
+			remoteInfo = HesaiViewer;
+		};
+		8C49874C48751714A08528C4 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = F49E2B9F56ECB813B92BF534 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = 19D9746609E66F04A69DBFF6;
+			remoteInfo = HesaiViewer;
+		};
+/* End PBXContainerItemProxy section */
+
+/* Begin PBXFileReference section */
+		5E5528C7609F42028A07D9AD /* HesaiViewerTests.xctest */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.cfbundle; path = HesaiViewerTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+		68C294D54A909335AD53BCE4 /* HesaiViewer.app */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.application; path = HesaiViewer.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		830356D4B2B93A1E229D5FCD /* Metal.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = Metal.framework; path = System/Library/Frameworks/Metal.framework; sourceTree = SDKROOT; };
+		8F43B4781DF18AE07D0DC7D3 /* ProjectSmokeTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ProjectSmokeTests.swift; sourceTree = "<group>"; };
+		90BF813899A9884023A03E21 /* MetalKit.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = MetalKit.framework; path = System/Library/Frameworks/MetalKit.framework; sourceTree = SDKROOT; };
+		97F9A888297EEAA35A071B14 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist; path = Info.plist; sourceTree = "<group>"; };
+		C604264729E37B1B3256BCE7 /* HesaiViewerUITests.xctest */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.cfbundle; path = HesaiViewerUITests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+		D46963CB8BBF403C1071A279 /* HesaiViewerUITests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HesaiViewerUITests.swift; sourceTree = "<group>"; };
+/* End PBXFileReference section */
+
+/* Begin PBXFrameworksBuildPhase section */
+		0CC1C7339ACD50EE663E4C40 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				B1969A325B4E49853FDF0992 /* Metal.framework in Frameworks */,
+				E5D7A9D9E065F8A3B22915B1 /* MetalKit.framework in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXFrameworksBuildPhase section */
+
+/* Begin PBXGroup section */
+		1DE746BF29D9729726654A97 = {
+			isa = PBXGroup;
+			children = (
+				CAAD84CCFC8C32EB7EFF1C6F /* HesaiViewer */,
+				72F15CB0DEFC965EAAF65BE5 /* HesaiViewerTests */,
+				EF2DA9CC44DCEF686CD93390 /* HesaiViewerUITests */,
+				42C29F7DBE9D4DC5D78BB618 /* Frameworks */,
+				9C5A41C7283815083372D328 /* Products */,
+			);
+			sourceTree = "<group>";
+		};
+		42C29F7DBE9D4DC5D78BB618 /* Frameworks */ = {
+			isa = PBXGroup;
+			children = (
+				830356D4B2B93A1E229D5FCD /* Metal.framework */,
+				90BF813899A9884023A03E21 /* MetalKit.framework */,
+			);
+			name = Frameworks;
+			sourceTree = "<group>";
+		};
+		72F15CB0DEFC965EAAF65BE5 /* HesaiViewerTests */ = {
+			isa = PBXGroup;
+			children = (
+				8F43B4781DF18AE07D0DC7D3 /* ProjectSmokeTests.swift */,
+			);
+			path = HesaiViewerTests;
+			sourceTree = "<group>";
+		};
+		9C5A41C7283815083372D328 /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				68C294D54A909335AD53BCE4 /* HesaiViewer.app */,
+				5E5528C7609F42028A07D9AD /* HesaiViewerTests.xctest */,
+				C604264729E37B1B3256BCE7 /* HesaiViewerUITests.xctest */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+		CAAD84CCFC8C32EB7EFF1C6F /* HesaiViewer */ = {
+			isa = PBXGroup;
+			children = (
+				97F9A888297EEAA35A071B14 /* Info.plist */,
+			);
+			path = HesaiViewer;
+			sourceTree = "<group>";
+		};
+		EF2DA9CC44DCEF686CD93390 /* HesaiViewerUITests */ = {
+			isa = PBXGroup;
+			children = (
+				D46963CB8BBF403C1071A279 /* HesaiViewerUITests.swift */,
+			);
+			path = HesaiViewerUITests;
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		19D9746609E66F04A69DBFF6 /* HesaiViewer */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 04BCFD6F862C2B60B2CA51E1 /* Build configuration list for PBXNativeTarget "HesaiViewer" */;
+			buildPhases = (
+				510BECBD863C39DDDD26DDB4 /* Sources */,
+				0CC1C7339ACD50EE663E4C40 /* Frameworks */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = HesaiViewer;
+			packageProductDependencies = (
+			);
+			productName = HesaiViewer;
+			productReference = 68C294D54A909335AD53BCE4 /* HesaiViewer.app */;
+			productType = "com.apple.product-type.application";
+		};
+		623F1033060064D950FAE7E7 /* HesaiViewerTests */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 1A6F352A48A2B16488B66458 /* Build configuration list for PBXNativeTarget "HesaiViewerTests" */;
+			buildPhases = (
+				92EDE4FBB8B737BE352BFFE7 /* Sources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				59117345BBCE8067A1E3D124 /* PBXTargetDependency */,
+			);
+			name = HesaiViewerTests;
+			packageProductDependencies = (
+			);
+			productName = HesaiViewerTests;
+			productReference = 5E5528C7609F42028A07D9AD /* HesaiViewerTests.xctest */;
+			productType = "com.apple.product-type.bundle.unit-test";
+		};
+		BF54E4B45D7A52932283A132 /* HesaiViewerUITests */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = B43C2DEE218DA00BABEAD6B8 /* Build configuration list for PBXNativeTarget "HesaiViewerUITests" */;
+			buildPhases = (
+				6A9DF0F057F02C12E278230F /* Sources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				B7857E56629601FE682C26CD /* PBXTargetDependency */,
+			);
+			name = HesaiViewerUITests;
+			packageProductDependencies = (
+			);
+			productName = HesaiViewerUITests;
+			productReference = C604264729E37B1B3256BCE7 /* HesaiViewerUITests.xctest */;
+			productType = "com.apple.product-type.bundle.ui-testing";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		F49E2B9F56ECB813B92BF534 /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				BuildIndependentTargetsInParallel = YES;
+				LastUpgradeCheck = 1430;
+				TargetAttributes = {
+					19D9746609E66F04A69DBFF6 = {
+						DevelopmentTeam = "";
+					};
+					623F1033060064D950FAE7E7 = {
+						DevelopmentTeam = "";
+					};
+					BF54E4B45D7A52932283A132 = {
+						DevelopmentTeam = "";
+						TestTargetID = 19D9746609E66F04A69DBFF6;
+					};
+				};
+			};
+			buildConfigurationList = 1EABE1941EEF1C38BA5A3ED2 /* Build configuration list for PBXProject "HesaiViewer" */;
+			developmentRegion = en;
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				Base,
+				en,
+			);
+			mainGroup = 1DE746BF29D9729726654A97;
+			minimizedProjectReferenceProxies = 1;
+			preferredProjectObjectVersion = 77;
+			productRefGroup = 9C5A41C7283815083372D328 /* Products */;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				19D9746609E66F04A69DBFF6 /* HesaiViewer */,
+				623F1033060064D950FAE7E7 /* HesaiViewerTests */,
+				BF54E4B45D7A52932283A132 /* HesaiViewerUITests */,
+			);
+		};
+/* End PBXProject section */
+
+/* Begin PBXSourcesBuildPhase section */
+		510BECBD863C39DDDD26DDB4 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		6A9DF0F057F02C12E278230F /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				D38B130A68A0508480CBEA98 /* HesaiViewerUITests.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		92EDE4FBB8B737BE352BFFE7 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				54FD335C62D13D20E916A2A0 /* ProjectSmokeTests.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin PBXTargetDependency section */
+		59117345BBCE8067A1E3D124 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = 19D9746609E66F04A69DBFF6 /* HesaiViewer */;
+			targetProxy = 8C49874C48751714A08528C4 /* PBXContainerItemProxy */;
+		};
+		B7857E56629601FE682C26CD /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = 19D9746609E66F04A69DBFF6 /* HesaiViewer */;
+			targetProxy = 5D2740606205C8FD9195F08D /* PBXContainerItemProxy */;
+		};
+/* End PBXTargetDependency section */
+
+/* Begin XCBuildConfiguration section */
+		122AC8ED8D41BE18D0800576 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_IDENTITY = "iPhone Developer";
+				GENERATE_INFOPLIST_FILE = NO;
+				INFOPLIST_FILE = HesaiViewer/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.yuehao.hesaiviewer;
+				SDKROOT = iphoneos;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Debug;
+		};
+		50FA2BB924613753FFE4D40E /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				GENERATE_INFOPLIST_FILE = YES;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@loader_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.yuehao.hesaiviewer.tests;
+				SDKROOT = iphoneos;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/HesaiViewer.app/HesaiViewer";
+			};
+			name = Debug;
+		};
+		5A9DBA1B5AE13FC149C17061 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				GENERATE_INFOPLIST_FILE = YES;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@loader_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.yuehao.hesaiviewer.tests;
+				SDKROOT = iphoneos;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/HesaiViewer.app/HesaiViewer";
+			};
+			name = Release;
+		};
+		9AF08BBC3770FC3BF28AD041 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				GENERATE_INFOPLIST_FILE = YES;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@loader_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.yuehao.hesaiviewer.uitests;
+				SDKROOT = iphoneos;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				TEST_TARGET_NAME = HesaiViewer;
+			};
+			name = Debug;
+		};
+		9BB30214D1AD7F54135D4B1F /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				GENERATE_INFOPLIST_FILE = YES;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@loader_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.yuehao.hesaiviewer.uitests;
+				SDKROOT = iphoneos;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				TEST_TARGET_NAME = HesaiViewer;
+			};
+			name = Release;
+		};
+		A9C645A981563C8985CDE057 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_IDENTITY = "iPhone Developer";
+				GENERATE_INFOPLIST_FILE = NO;
+				INFOPLIST_FILE = HesaiViewer/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.yuehao.hesaiviewer;
+				SDKROOT = iphoneos;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Release;
+		};
+		BD45849CB1C46D586F43E035 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "c++17";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = dwarf;
+				DEVELOPMENT_TEAM = "";
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_TESTABILITY = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_DYNAMIC_NO_PIC = NO;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_OPTIMIZATION_LEVEL = 0;
+				GCC_PREPROCESSOR_DEFINITIONS = (
+					"$(inherited)",
+					"DEBUG=1",
+				);
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
+				MTL_FAST_MATH = YES;
+				ONLY_ACTIVE_ARCH = YES;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = iphoneos;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = DEBUG;
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+				SWIFT_VERSION = 6.0;
+				TARGETED_DEVICE_FAMILY = 1;
+			};
+			name = Debug;
+		};
+		D2081043DA5E3CAFA0DB4719 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "c++17";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				DEVELOPMENT_TEAM = "";
+				ENABLE_NS_ASSERTIONS = NO;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				MTL_ENABLE_DEBUG_INFO = NO;
+				MTL_FAST_MATH = YES;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = iphoneos;
+				SWIFT_COMPILATION_MODE = wholemodule;
+				SWIFT_OPTIMIZATION_LEVEL = "-O";
+				SWIFT_VERSION = 6.0;
+				TARGETED_DEVICE_FAMILY = 1;
+			};
+			name = Release;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		04BCFD6F862C2B60B2CA51E1 /* Build configuration list for PBXNativeTarget "HesaiViewer" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				122AC8ED8D41BE18D0800576 /* Debug */,
+				A9C645A981563C8985CDE057 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		1A6F352A48A2B16488B66458 /* Build configuration list for PBXNativeTarget "HesaiViewerTests" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				50FA2BB924613753FFE4D40E /* Debug */,
+				5A9DBA1B5AE13FC149C17061 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		1EABE1941EEF1C38BA5A3ED2 /* Build configuration list for PBXProject "HesaiViewer" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				BD45849CB1C46D586F43E035 /* Debug */,
+				D2081043DA5E3CAFA0DB4719 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		B43C2DEE218DA00BABEAD6B8 /* Build configuration list for PBXNativeTarget "HesaiViewerUITests" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				9AF08BBC3770FC3BF28AD041 /* Debug */,
+				9BB30214D1AD7F54135D4B1F /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+/* End XCConfigurationList section */
+	};
+	rootObject = F49E2B9F56ECB813B92BF534 /* Project object */;
+}
