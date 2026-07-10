@@ -1,0 +1,53 @@
+# Hesai Viewer for iOS
+
+Native landscape point-cloud viewer for Hesai P128 / Pandar128E3X lidar data.
+
+## Current Features
+
+- UDP reception on every local interface at port `7505`
+- P128 UDP protocol 1.4 validation and sequence-gap detection
+- calibrated XYZ conversion with firing-time angle compensation
+- azimuth-wrap complete-scan assembly without fixed packet counts
+- all valid `x`, `y`, `z`, `intensity`, and frame-relative `timestamp` points
+- full Metal point rendering without intentional downsampling
+- stable orbit/pinch camera and 0.5 m XYZ axes
+- point-size control
+- active-field mapping for `x`, `y`, `z`, `intensity`, and `timestamp`
+- `solid`, `gray`, `jet`, `turbo`, `viridis`, `plasma`, `inferno`, `hot`, `cool`, and `red_blue` color maps
+- histogram and adjustable color range
+- FPS, points, packets, sequence gaps, dropped scans, parse errors, and UI-replaced statistics
+
+Point selection and point filtering are intentionally not included.
+
+## Generate The Project
+
+```bash
+cd /Users/yuehao.wang/mb/hesai/hesai_ios_viewer
+xcodegen generate
+open HesaiViewer.xcodeproj
+```
+
+The deployment target is iOS 17. The current device target is an iPhone 13 Pro running iOS 26. Select a personal development team in Xcode before installing on the phone.
+
+## Network Setup
+
+Connect the lidar by Ethernet to the same LAN used by the iPhone. Set the lidar destination IP to the iPhone's current LAN address and destination port to `7505`. Disable wireless client isolation on the access point. The app requests local-network permission on first use.
+
+## Offline Verification
+
+The lidar is currently powered off. Launching the app with `--synthetic-points` supplies deterministic 200,000-point frames at 10 Hz for rendering and UI verification. This is a test launch argument, not an in-app alternate mode.
+
+Host-side core checks:
+
+```bash
+clang++ -std=c++17 -O2 -Wall -Wextra -Wpedantic \
+  HesaiViewerTests/HostP128CoreTests.cpp \
+  HesaiViewer/Core/P128Parser.cpp HesaiViewer/Core/P128Converter.cpp \
+  -o /tmp/hesai-host-core-tests && /tmp/hesai-host-core-tests
+```
+
+Command Line Tools 26.6 is installed, but Xcode 26.6 still cannot load `IDESimulatorFoundation` on macOS 26.5.1 because the system `DVTDownloads.framework` is older than the Xcode plugin. Swift, Objective-C++, C++, and iOS SDK type checks can run directly, but simulator tests, Metal toolchain download, and full `xcodebuild` remain blocked until the available macOS 26.5.2 update is installed and the Mac restarts.
+
+## Live Lidar Validation Pending
+
+After the lidar is powered on, verify coherent geometry, approximately 10 complete scans per second at 600 RPM, point counts consistent with configured FOV and return mode, sustained zero sequence gaps on a healthy LAN, Wi-Fi stability, memory use, and device temperature. Offline checks do not prove these live conditions.

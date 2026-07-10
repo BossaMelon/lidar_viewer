@@ -4,7 +4,7 @@
 
 Build a native iOS application that receives live Hesai P128 UDP packets on port 7505, assembles complete scans, converts every valid return to XYZI points, and renders the full point cloud at a target of 10 FPS on an iPhone 13 Pro.
 
-The first release is Live-only. It does not load PCD files, record packets, expose source-IP filtering, or downsample points by default.
+The first release is Live-only. It does not load PCD files, record packets, expose source-IP filtering, select individual points, filter points, or downsample points by default.
 
 ## Platform
 
@@ -92,7 +92,7 @@ The application opens directly into the landscape live viewer. A compact status 
 - UI-replaced frames;
 - receiver state when waiting, stopped, or failed.
 
-The first release has no settings page, file picker, recording controls, field-color mapping, filtering expression, source-IP input, or alternate mode.
+The settings sheet controls point size, active field, color map, histogram, and mapping range. The first release has no file picker, recording controls, point selection, point filtering, source-IP input, or alternate mode.
 
 ## Lifecycle And Permissions
 

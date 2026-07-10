@@ -1,12 +1,71 @@
 import SwiftUI
 
 struct ViewerView: View {
+    @Environment(\.scenePhase) private var scenePhase
+    @StateObject private var model = ViewerViewModel()
+    @State private var showingSettings = false
+
     var body: some View {
         ZStack {
-            Color.black.ignoresSafeArea()
-            Text("Waiting for lidar data")
-                .foregroundStyle(.white)
-                .monospacedDigit()
+            MetalPointCloudView(
+                frame: model.frame,
+                configuration: model.configuration,
+                analysis: model.analysis
+            )
+                .ignoresSafeArea()
+                .accessibilityLabel(model.receiverState)
+
+            VStack(alignment: .leading, spacing: 3) {
+                Text(model.statusText)
+                    .font(.system(size: 12, weight: .semibold, design: .monospaced))
+                if model.frame == nil || model.receiverState != "Point cloud active" {
+                    Text(model.receiverState)
+                        .font(.system(size: 12, design: .monospaced))
+                }
+                Spacer()
+            }
+            .foregroundStyle(.white)
+            .padding(.horizontal, 12)
+            .padding(.top, 8)
+            .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .topLeading)
+            .allowsHitTesting(false)
+
+            VStack {
+                HStack {
+                    Spacer()
+                    Button {
+                        showingSettings = true
+                    } label: {
+                        Image(systemName: "slider.horizontal.3")
+                            .font(.system(size: 17, weight: .semibold))
+                            .frame(width: 36, height: 36)
+                            .background(.black.opacity(0.65))
+                            .clipShape(Circle())
+                    }
+                    .accessibilityLabel("Point cloud settings")
+                }
+                Spacer()
+            }
+            .padding(10)
+
+        }
+        .background(Color.black)
+        .onChange(of: scenePhase, initial: true) { _, phase in
+            if phase == .active {
+                model.start()
+            } else {
+                model.stop()
+            }
+        }
+        .sheet(isPresented: $showingSettings) {
+            ViewerSettingsView(
+                configuration: model.configuration,
+                analysis: model.analysis,
+                frame: model.frame,
+                onSave: { configuration in
+                    model.applyConfiguration(configuration)
+                }
+            )
         }
     }
 }

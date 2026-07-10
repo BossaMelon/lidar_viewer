@@ -21,6 +21,7 @@ targets:
         PRODUCT_BUNDLE_IDENTIFIER: com.yuehao.hesaiviewer
         INFOPLIST_FILE: HesaiViewer/Info.plist
         GENERATE_INFOPLIST_FILE: NO
+        SWIFT_OBJC_BRIDGING_HEADER: HesaiViewer/HesaiViewer-Bridging-Header.h
     dependencies:
       - sdk: Metal.framework
       - sdk: MetalKit.framework
@@ -29,6 +30,8 @@ targets:
     platform: iOS
     sources:
       - path: HesaiViewerTests
+        excludes:
+          - "Host*"
     dependencies:
       - target: HesaiViewer
     settings:
@@ -57,4 +60,3 @@ schemes:
       targets:
         - HesaiViewerTests
         - HesaiViewerUITests
-

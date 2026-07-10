@@ -16,7 +16,7 @@
 - UDP binds all local interfaces on port 7505 and does not filter source IP.
 - The renderer supports at least 200,000 points per frame with no intentional downsampling.
 - Rendered vertices contain exactly four packed `float` values: x, y, z, intensity.
-- The first release is Live-only and has no PCD reader, recorder, settings page, field-color mapping, filtering expression, or alternate mode.
+- The first release is Live-only. It includes point-size and field-color-map settings, but has no PCD reader, recorder, point selection, point filtering, source-IP input, or alternate mode.
 - The lidar is powered off; only compilation, synthetic packet tests, synthetic rendering, simulator checks, and device checks not requiring lidar data can be completed.
 - All Xcode CLI commands set `DEVELOPER_DIR=/Applications/Xcode.app/Contents/Developer` because the active developer directory currently points to Command Line Tools.
 

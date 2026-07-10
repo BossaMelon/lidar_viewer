@@ -1,0 +1,83 @@
+import Foundation
+import UIKit
+
+@MainActor
+final class ViewerViewModel: ObservableObject {
+    @Published private(set) var frame: RenderFrame?
+    @Published private(set) var statistics = ViewerStatistics()
+    @Published private(set) var displayedFPS: Double = 0
+    @Published private(set) var receiverState = "Waiting for lidar data"
+    @Published private(set) var configuration = PointCloudConfiguration()
+    @Published private(set) var analysis = FrameAnalysis.empty
+
+    private let source: PointFrameSource
+    private var timer: Timer?
+    private var presentationTimes: [TimeInterval] = []
+
+    init(source: PointFrameSource? = nil) {
+        if let source {
+            self.source = source
+        } else if ProcessInfo.processInfo.arguments.contains("--synthetic-points") {
+            self.source = SyntheticPointSource()
+        } else {
+            self.source = NativePointFrameSource(port: AppConstants.udpPort)
+        }
+    }
+
+    func start() {
+        guard timer == nil else { return }
+        if let error = source.start() {
+            receiverState = error
+            return
+        }
+        UIApplication.shared.isIdleTimerDisabled = true
+        poll()
+        timer = Timer.scheduledTimer(withTimeInterval: 0.1, repeats: true) { [weak self] _ in
+            Task { @MainActor in self?.poll() }
+        }
+    }
+
+    func stop() {
+        timer?.invalidate()
+        timer = nil
+        source.stop()
+        UIApplication.shared.isIdleTimerDisabled = false
+        presentationTimes.removeAll()
+        displayedFPS = 0
+    }
+
+    func poll() {
+        statistics = source.statistics()
+        guard let latest = source.takeLatestFrame() else { return }
+        frame = latest
+        analysis = FrameAnalysis.analyze(frame: latest, field: configuration.activeField)
+        receiverState = "Point cloud active"
+        let now = ProcessInfo.processInfo.systemUptime
+        presentationTimes.append(now)
+        presentationTimes.removeAll { now - $0 > 1 }
+        if presentationTimes.count > 1, let first = presentationTimes.first {
+            displayedFPS = Double(presentationTimes.count - 1) / (now - first)
+        }
+    }
+
+    func applyConfiguration(_ value: PointCloudConfiguration) {
+        configuration = value
+        if let frame {
+            analysis = FrameAnalysis.analyze(frame: frame, field: value.activeField)
+        }
+    }
+
+    var statusText: String {
+        let points = frame?.pointCount ?? 0
+        return String(
+            format: "FPS: %.1f | Points: %@ | Packets: %@ | Seq gaps: %@ | Dropped scans: %@ | Parse errors: %@ | UI replaced: %@",
+            displayedFPS,
+            points.formatted(),
+            statistics.receivedPackets.formatted(),
+            statistics.sequenceGaps.formatted(),
+            statistics.droppedScans.formatted(),
+            statistics.parseErrors.formatted(),
+            statistics.uiReplaced.formatted()
+        )
+    }
+}

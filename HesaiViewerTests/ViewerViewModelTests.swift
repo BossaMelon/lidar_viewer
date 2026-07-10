@@ -1,0 +1,60 @@
+import Foundation
+import XCTest
+@testable import HesaiViewer
+
+@MainActor
+private final class TestPointSource: PointFrameSource {
+    var started = 0
+    var stopped = 0
+    var nextFrame: RenderFrame?
+
+    func start() -> String? { started += 1; return nil }
+    func stop() { stopped += 1 }
+    func takeLatestFrame() -> RenderFrame? { defer { nextFrame = nil }; return nextFrame }
+    func statistics() -> ViewerStatistics {
+        ViewerStatistics(receivedPackets: 12, parsedPackets: 12, completedFrames: 1)
+    }
+}
+
+@MainActor
+final class ViewerViewModelTests: XCTestCase {
+    func testPollPublishesAllPointsAndStatistics() {
+        let source = TestPointSource()
+        let points = [RenderPoint(x: 1, y: 2, z: 3, intensity: 4, timestamp: 0.1)]
+        source.nextFrame = RenderFrame(
+            vertices: points.withUnsafeBytes { Data(bytes: $0.baseAddress!, count: $0.count) },
+            pointCount: 1,
+            generation: 1
+        )
+        let model = ViewerViewModel(source: source)
+
+        model.poll()
+
+        XCTAssertEqual(model.frame?.pointCount, 1)
+        XCTAssertEqual(model.statistics.receivedPackets, 12)
+        XCTAssertEqual(model.receiverState, "Point cloud active")
+    }
+
+    func testConfigurationRecomputesSelectedFieldRange() {
+        let source = TestPointSource()
+        let points = [
+            RenderPoint(x: 1, y: 2, z: 3, intensity: 10, timestamp: 2),
+            RenderPoint(x: 4, y: 5, z: 6, intensity: 200, timestamp: 2.1),
+        ]
+        source.nextFrame = RenderFrame(
+            vertices: points.withUnsafeBytes { Data(bytes: $0.baseAddress!, count: $0.count) },
+            pointCount: 2,
+            generation: 1
+        )
+        let model = ViewerViewModel(source: source)
+        model.poll()
+        var configuration = PointCloudConfiguration()
+        configuration.activeField = .intensity
+
+        model.applyConfiguration(configuration)
+
+        XCTAssertEqual(model.analysis.minimum, 10)
+        XCTAssertEqual(model.analysis.maximum, 200)
+    }
+}
+
