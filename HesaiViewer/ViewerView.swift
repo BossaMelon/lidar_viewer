@@ -48,6 +48,11 @@ struct ViewerView: View {
             }
             .padding(10)
 
+            ColorLegendView(configuration: model.configuration, analysis: model.analysis)
+                .padding(.trailing, 12)
+                .padding(.bottom, 12)
+                .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .bottomTrailing)
+
         }
         .background(Color.black)
         .onChange(of: scenePhase, initial: true) { _, phase in

@@ -30,6 +30,7 @@ final class PointCloudRenderer: NSObject, MTKViewDelegate {
     private let commandQueue: MTLCommandQueue
     private let pointPipeline: MTLRenderPipelineState
     private let axisPipeline: MTLRenderPipelineState
+    private let depthState: MTLDepthStencilState
     private var pointBuffer: MTLBuffer?
     private var pointCapacity = 0
     private var pointCount = 0
@@ -41,6 +42,8 @@ final class PointCloudRenderer: NSObject, MTKViewDelegate {
     private(set) var generation: UInt64 = 0
 
     init?(view: MTKView) {
+        precondition(MemoryLayout<RenderPoint>.stride == 20)
+        precondition(MemoryLayout<CameraUniforms>.stride == 96)
         guard
             let device = view.device ?? MTLCreateSystemDefaultDevice(),
             let commandQueue = device.makeCommandQueue(),
@@ -55,15 +58,25 @@ final class PointCloudRenderer: NSObject, MTKViewDelegate {
         pointDescriptor.vertexFunction = pointVertex
         pointDescriptor.fragmentFunction = pointFragment
         pointDescriptor.colorAttachments[0].pixelFormat = view.colorPixelFormat
+        pointDescriptor.depthAttachmentPixelFormat = .depth32Float
 
         let axisDescriptor = MTLRenderPipelineDescriptor()
         axisDescriptor.vertexFunction = axisVertex
         axisDescriptor.fragmentFunction = axisFragment
         axisDescriptor.colorAttachments[0].pixelFormat = view.colorPixelFormat
+        axisDescriptor.depthAttachmentPixelFormat = .depth32Float
+
+        let depthDescriptor = MTLDepthStencilDescriptor()
+        depthDescriptor.depthCompareFunction = .lessEqual
+        depthDescriptor.isDepthWriteEnabled = true
 
         do {
             pointPipeline = try device.makeRenderPipelineState(descriptor: pointDescriptor)
             axisPipeline = try device.makeRenderPipelineState(descriptor: axisDescriptor)
+            guard let createdDepthState = device.makeDepthStencilState(descriptor: depthDescriptor) else {
+                return nil
+            }
+            depthState = createdDepthState
         } catch {
             return nil
         }
@@ -71,6 +84,7 @@ final class PointCloudRenderer: NSObject, MTKViewDelegate {
         self.commandQueue = commandQueue
         super.init()
         view.device = device
+        view.depthStencilPixelFormat = .depth32Float
         view.delegate = self
         view.clearColor = MTLClearColorMake(0, 0, 0, 1)
         view.preferredFramesPerSecond = 60
@@ -118,19 +132,21 @@ final class PointCloudRenderer: NSObject, MTKViewDelegate {
             modelViewProjection: projection * viewMatrix(camera: camera),
             pointSize: configuration.pointSize,
             activeField: configuration.activeField.shaderIndex,
-            colorMode: configuration.colorMode.shaderIndex,
+            colorMode: configuration.effectiveColorMode.shaderIndex,
             colorMinimum: configuration.colorMinimum ?? analysis.minimum,
             colorMaximum: configuration.colorMaximum ?? analysis.maximum,
             timestampBase: analysis.timestampBase
         )
         if let pointBuffer, pointCount > 0 {
             encoder.setRenderPipelineState(pointPipeline)
+            encoder.setDepthStencilState(depthState)
             encoder.setVertexBuffer(pointBuffer, offset: 0, index: 0)
             encoder.setVertexBytes(&uniforms, length: MemoryLayout<CameraUniforms>.stride, index: 1)
             encoder.drawPrimitives(type: .point, vertexStart: 0, vertexCount: pointCount)
         }
         if let axisBuffer {
             encoder.setRenderPipelineState(axisPipeline)
+            encoder.setDepthStencilState(depthState)
             encoder.setVertexBuffer(axisBuffer, offset: 0, index: 0)
             encoder.setVertexBytes(&uniforms, length: MemoryLayout<CameraUniforms>.stride, index: 1)
             encoder.drawPrimitives(type: .line, vertexStart: 0, vertexCount: 6)

@@ -3,6 +3,10 @@ import Foundation
 @main
 struct HostConfigurationTests {
     static func main() throws {
+        var solidConfiguration = PointCloudConfiguration()
+        solidConfiguration.colorMode = .hot
+        precondition(solidConfiguration.effectiveColorMode == .solid)
+
         let points = [
             RenderPoint(x: -1, y: 2, z: 3, intensity: 10, timestamp: 12.4),
             RenderPoint(x: 4, y: 5, z: 6, intensity: 250, timestamp: 12.5),

@@ -9,6 +9,7 @@
 /* Begin PBXBuildFile section */
 		0710FEDBB3C54FCF4FB87926 /* PointCloudRenderer.swift in Sources */ = {isa = PBXBuildFile; fileRef = 21AD14BE2FFCFF0FA32BFE28 /* PointCloudRenderer.swift */; };
 		0983651D9AB40BE05B224282 /* HesaiViewerApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8FC86A58F5D80562AC399045 /* HesaiViewerApp.swift */; };
+		15AF3C340556B7BE7E2A0358 /* ColorLegendView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9AF547C5FC15B3CC65D0C765 /* ColorLegendView.swift */; };
 		2283961CB138187292DB1888 /* PointCloudFrame.swift in Sources */ = {isa = PBXBuildFile; fileRef = EBD463830C72485316967BC3 /* PointCloudFrame.swift */; };
 		2355F205C21DB52B881A3C6B /* ViewerView.swift in Sources */ = {isa = PBXBuildFile; fileRef = AEA8873C3A0E44D3CF2C492F /* ViewerView.swift */; };
 		2946937D28155FF3E4EDA4DF /* P128Converter.cpp in Sources */ = {isa = PBXBuildFile; fileRef = 175B7D3340E59D5E8E5D8EAF /* P128Converter.cpp */; };
@@ -73,6 +74,7 @@
 		90BF813899A9884023A03E21 /* MetalKit.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = MetalKit.framework; path = System/Library/Frameworks/MetalKit.framework; sourceTree = SDKROOT; };
 		929790999CCFFE15139DAE3C /* P128Parser.hpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.h; path = P128Parser.hpp; sourceTree = "<group>"; };
 		97F9A888297EEAA35A071B14 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist; path = Info.plist; sourceTree = "<group>"; };
+		9AF547C5FC15B3CC65D0C765 /* ColorLegendView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ColorLegendView.swift; sourceTree = "<group>"; };
 		A6A45D374988E46F860285B2 /* ViewerViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ViewerViewModel.swift; sourceTree = "<group>"; };
 		AEA8873C3A0E44D3CF2C492F /* ViewerView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ViewerView.swift; sourceTree = "<group>"; };
 		BA9E5E3639D34441533A2B48 /* PointCloudShaders.metal */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.metal; path = PointCloudShaders.metal; sourceTree = "<group>"; };
@@ -180,6 +182,7 @@
 		CAAD84CCFC8C32EB7EFF1C6F /* HesaiViewer */ = {
 			isa = PBXGroup;
 			children = (
+				9AF547C5FC15B3CC65D0C765 /* ColorLegendView.swift */,
 				24BF2DCF90D356C75C25CD8D /* HesaiViewer-Bridging-Header.h */,
 				8FC86A58F5D80562AC399045 /* HesaiViewerApp.swift */,
 				97F9A888297EEAA35A071B14 /* Info.plist */,
@@ -309,6 +312,7 @@
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				15AF3C340556B7BE7E2A0358 /* ColorLegendView.swift in Sources */,
 				4B98C7116FAE827B9063069C /* FrameAssembler.cpp in Sources */,
 				0983651D9AB40BE05B224282 /* HesaiViewerApp.swift in Sources */,
 				3464A2E56E46E06B18E33EA6 /* MetalPointCloudView.swift in Sources */,

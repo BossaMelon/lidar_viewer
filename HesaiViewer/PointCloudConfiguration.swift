@@ -36,4 +36,8 @@ struct PointCloudConfiguration: Equatable {
     var colorMode: PointColorMode = .solid
     var colorMinimum: Float?
     var colorMaximum: Float?
+
+    var effectiveColorMode: PointColorMode {
+        activeField == .none ? .solid : colorMode
+    }
 }

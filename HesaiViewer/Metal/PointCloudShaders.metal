@@ -44,6 +44,25 @@ float3 gradient5(float value, float3 a, float3 b, float3 c, float3 d, float3 e) 
     return mix(d, e, scaled - 3.0);
 }
 
+float3 gradient7(
+    float value,
+    float3 a,
+    float3 b,
+    float3 c,
+    float3 d,
+    float3 e,
+    float3 f,
+    float3 g
+) {
+    const float scaled = clamp(value, 0.0, 1.0) * 6.0;
+    if (scaled < 1.0) return mix(a, b, scaled);
+    if (scaled < 2.0) return mix(b, c, scaled - 1.0);
+    if (scaled < 3.0) return mix(c, d, scaled - 2.0);
+    if (scaled < 4.0) return mix(d, e, scaled - 3.0);
+    if (scaled < 5.0) return mix(e, f, scaled - 4.0);
+    return mix(f, g, scaled - 5.0);
+}
+
 float3 pointColor(float value, uint mode) {
     const float t = clamp(value, 0.0, 1.0);
     switch (mode) {
@@ -53,7 +72,7 @@ float3 pointColor(float value, uint mode) {
             1.5 - abs(4.0 * t - 2.0),
             1.5 - abs(4.0 * t - 1.0)
         ), 0.0, 1.0);
-        case 3: return gradient5(t, float3(0.190, 0.072, 0.232), float3(0.158, 0.736, 0.923), float3(0.239, 0.880, 0.426), float3(0.985, 0.470, 0.026), float3(0.480, 0.016, 0.011));
+        case 3: return gradient7(t, float3(0.18995, 0.07176, 0.23217), float3(0.27628, 0.42118, 0.89123), float3(0.15844, 0.73551, 0.92305), float3(0.23874, 0.87998, 0.42617), float3(0.83151, 0.78464, 0.06496), float3(0.98527, 0.47031, 0.02587), float3(0.47960, 0.01583, 0.01055));
         case 4: return gradient5(t, float3(0.267, 0.005, 0.329), float3(0.230, 0.322, 0.546), float3(0.128, 0.567, 0.551), float3(0.369, 0.789, 0.383), float3(0.993, 0.906, 0.144));
         case 5: return gradient5(t, float3(0.050, 0.030, 0.528), float3(0.495, 0.012, 0.658), float3(0.798, 0.280, 0.470), float3(0.973, 0.586, 0.252), float3(0.940, 0.975, 0.131));
         case 6: return gradient5(t, float3(0.001, 0.000, 0.014), float3(0.258, 0.039, 0.406), float3(0.578, 0.148, 0.404), float3(0.865, 0.317, 0.226), float3(0.987, 0.991, 0.750));
