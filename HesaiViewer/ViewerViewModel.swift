@@ -67,13 +67,19 @@ final class ViewerViewModel: ObservableObject {
         }
     }
 
-    var statusText: String {
+    var primaryStatusText: String {
         let points = frame?.pointCount ?? 0
         return String(
-            format: "FPS: %.1f | Points: %@ | Packets: %@ | Seq gaps: %@ | Dropped scans: %@ | Parse errors: %@ | UI replaced: %@",
+            format: "FPS: %.1f | Points: %@ | Packets: %@",
             displayedFPS,
             points.formatted(),
-            statistics.receivedPackets.formatted(),
+            statistics.receivedPackets.formatted()
+        )
+    }
+
+    var secondaryStatusText: String {
+        String(
+            format: "Seq gaps: %@ | Dropped scans: %@ | Parse errors: %@ | UI replaced: %@",
             statistics.sequenceGaps.formatted(),
             statistics.droppedScans.formatted(),
             statistics.parseErrors.formatted(),

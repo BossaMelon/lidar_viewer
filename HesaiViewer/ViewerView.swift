@@ -16,7 +16,9 @@ struct ViewerView: View {
                 .accessibilityLabel(model.receiverState)
 
             VStack(alignment: .leading, spacing: 3) {
-                Text(model.statusText)
+                Text(model.primaryStatusText)
+                    .font(.system(size: 12, weight: .semibold, design: .monospaced))
+                Text(model.secondaryStatusText)
                     .font(.system(size: 12, weight: .semibold, design: .monospaced))
                 if model.frame == nil || model.receiverState != "Point cloud active" {
                     Text(model.receiverState)
@@ -26,6 +28,7 @@ struct ViewerView: View {
             }
             .foregroundStyle(.white)
             .padding(.horizontal, 12)
+            .padding(.trailing, 56)
             .padding(.top, 8)
             .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .topLeading)
             .allowsHitTesting(false)
