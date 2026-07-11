@@ -1,7 +1,7 @@
 import Foundation
 
 enum PointField: String, CaseIterable, Identifiable {
-    case none = "solid"
+    case none
     case x
     case y
     case z

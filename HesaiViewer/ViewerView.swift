@@ -27,12 +27,6 @@ struct ViewerView: View {
             VStack(alignment: .leading, spacing: 3) {
                 Text(model.primaryStatusText)
                     .font(.system(size: 12, weight: .semibold, design: .monospaced))
-                Text(model.secondaryStatusText)
-                    .font(.system(size: 12, weight: .semibold, design: .monospaced))
-                if model.frame == nil || model.receiverState != "Point cloud active" {
-                    Text(model.receiverState)
-                        .font(.system(size: 12, design: .monospaced))
-                }
                 Spacer()
             }
             .foregroundStyle(.white)

@@ -13,6 +13,12 @@ final class HesaiViewerUITests: XCTestCase {
             .firstMatch.exists
         XCTAssertTrue(active)
         XCTAssertTrue(pointCountVisible)
+        XCTAssertFalse(app.staticTexts.matching(
+            NSPredicate(format: "label CONTAINS 'Packets:'")
+        ).firstMatch.exists)
+        XCTAssertFalse(app.staticTexts.matching(
+            NSPredicate(format: "label CONTAINS 'Seq gaps:'")
+        ).firstMatch.exists)
     }
 
     @MainActor
@@ -32,6 +38,9 @@ final class HesaiViewerUITests: XCTestCase {
         XCTAssertEqual(app.sliders.count, 1)
         XCTAssertTrue(app.buttons.matching(
             NSPredicate(format: "label BEGINSWITH 'Active field,'")
+        ).firstMatch.exists)
+        XCTAssertTrue(app.buttons.matching(
+            NSPredicate(format: "label == 'Active field, none'")
         ).firstMatch.exists)
         app.collectionViews.firstMatch.swipeUp(velocity: .slow)
         XCTAssertTrue(app.buttons.matching(

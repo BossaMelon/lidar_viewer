@@ -83,7 +83,13 @@ struct ViewerSettingsView: View {
                             .multilineTextAlignment(.trailing)
                             .font(.system(.body, design: .monospaced))
                             .frame(width: 100)
-                            .textFieldStyle(.roundedBorder)
+                            .textFieldStyle(.plain)
+                            .padding(.horizontal, 8)
+                            .frame(height: 32)
+                            .overlay {
+                                RoundedRectangle(cornerRadius: 5)
+                                    .stroke(.secondary.opacity(0.45), lineWidth: 1)
+                            }
                             .focused($portFieldFocused)
                             .accessibilityIdentifier("UDP port")
                     }

@@ -7,5 +7,6 @@ final class ProjectSmokeTests: XCTestCase {
         XCTAssertEqual(AppConstants.targetFramesPerSecond, 10)
         XCTAssertEqual(PointCloudConfiguration.pointSizeRange, 0.5...5)
         XCTAssertEqual(PointCloudConfiguration.pointSizeStep, 0.5)
+        XCTAssertEqual(PointCloudConfiguration().activeField.rawValue, "none")
     }
 }
