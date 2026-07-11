@@ -10,7 +10,8 @@ Native landscape point-cloud viewer for Hesai P128 / Pandar128E3X lidar data.
 - azimuth-wrap complete-scan assembly without fixed packet counts
 - all valid `x`, `y`, `z`, `intensity`, and frame-relative `timestamp` points
 - full Metal point rendering without intentional downsampling
-- stable orbit/pinch camera and 0.5 m XYZ axes
+- fixed 10 m startup view with persistent one-finger orbit, two-finger pan, and pinch zoom
+- simultaneous two-finger pan and pinch zoom, plus 0.5 m XYZ axes
 - point-size control
 - active-field mapping for `x`, `y`, `z`, `intensity`, and `timestamp`
 - `solid`, `gray`, `jet`, `turbo`, `viridis`, `plasma`, `inferno`, `hot`, `cool`, and `red_blue` color maps
@@ -76,8 +77,8 @@ clang++ -std=c++17 -O2 -Wall -Wextra -Wpedantic \
 Verified on macOS 26.5.2 with Xcode 26.6 and the iOS 26.5 Simulator runtime:
 
 - the complete Simulator app build succeeds;
-- all 15 unit tests pass;
-- both landscape UI tests pass;
+- all 25 unit tests pass;
+- all 3 landscape UI tests pass;
 - the synthetic renderer displays all 200,000 room-scene points at 10 FPS with no UI replacements;
 - Xcode static analysis succeeds;
 - the signed iOS arm64 device build succeeds;
