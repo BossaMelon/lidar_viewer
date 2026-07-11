@@ -84,6 +84,28 @@ final class HesaiViewerUITests: XCTestCase {
     }
 
     @MainActor
+    func testColorModeSelectionAppliesOnFirstAttempt() {
+        let app = XCUIApplication()
+        XCUIDevice.shared.orientation = .landscapeLeft
+        app.launchArguments = ["--synthetic-points", "--active-field-x"]
+        app.launch()
+        let settings = app.buttons["Point cloud settings"]
+        XCTAssertTrue(settings.waitForExistence(timeout: 5))
+        settings.tap()
+
+        let colorMode = app.buttons.matching(
+            NSPredicate(format: "label BEGINSWITH 'Color mode,'")
+        ).firstMatch
+        XCTAssertTrue(colorMode.waitForExistence(timeout: 2))
+        colorMode.tap()
+        let jet = app.buttons["jet"]
+        XCTAssertTrue(jet.waitForExistence(timeout: 2))
+        jet.tap()
+
+        XCTAssertTrue(colorMode.label.contains("jet"))
+    }
+
+    @MainActor
     func testSwipeDismissRestoresPreviewedPointSize() {
         let app = XCUIApplication()
         XCUIDevice.shared.orientation = .landscapeLeft

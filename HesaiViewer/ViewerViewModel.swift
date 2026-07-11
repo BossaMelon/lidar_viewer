@@ -13,6 +13,7 @@ final class ViewerViewModel: ObservableObject {
     private let source: PointFrameSource
     private var timer: Timer?
     private var presentationTimes: [TimeInterval] = []
+    private var presentationPaused = false
 
     init(source: PointFrameSource? = nil) {
         if let source {
@@ -55,6 +56,7 @@ final class ViewerViewModel: ObservableObject {
     }
 
     func poll() {
+        guard !presentationPaused else { return }
         statistics = source.statistics()
         guard let latest = source.takeLatestFrame() else { return }
         frame = latest
@@ -65,6 +67,13 @@ final class ViewerViewModel: ObservableObject {
         presentationTimes.removeAll { now - $0 > 1 }
         if presentationTimes.count > 1, let first = presentationTimes.first {
             displayedFPS = Double(presentationTimes.count - 1) / (now - first)
+        }
+    }
+
+    func setPresentationPaused(_ paused: Bool) {
+        presentationPaused = paused
+        if !paused {
+            poll()
         }
     }
 

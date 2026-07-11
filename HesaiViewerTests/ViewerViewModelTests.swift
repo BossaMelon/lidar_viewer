@@ -7,10 +7,15 @@ private final class TestPointSource: PointFrameSource {
     var started = 0
     var stopped = 0
     var nextFrame: RenderFrame?
+    var framesTaken = 0
 
     func start() -> String? { started += 1; return nil }
     func stop() { stopped += 1 }
-    func takeLatestFrame() -> RenderFrame? { defer { nextFrame = nil }; return nextFrame }
+    func takeLatestFrame() -> RenderFrame? {
+        framesTaken += 1
+        defer { nextFrame = nil }
+        return nextFrame
+    }
     func statistics() -> ViewerStatistics {
         ViewerStatistics(receivedPackets: 12, parsedPackets: 12, completedFrames: 1)
     }
@@ -76,5 +81,27 @@ final class ViewerViewModelTests: XCTestCase {
         XCTAssertEqual(model.receiverState, "Waiting for lidar data")
         XCTAssertEqual(model.displayedFPS, 0)
         XCTAssertEqual(model.statistics.receivedPackets, 0)
+    }
+
+    func testSettingsPauseDefersFramePublicationUntilDismissed() {
+        let source = TestPointSource()
+        let points = [RenderPoint(x: 1, y: 2, z: 3, intensity: 4, timestamp: 0.1)]
+        source.nextFrame = RenderFrame(
+            vertices: points.withUnsafeBytes { Data(bytes: $0.baseAddress!, count: $0.count) },
+            pointCount: 1,
+            generation: 1
+        )
+        let model = ViewerViewModel(source: source)
+
+        model.setPresentationPaused(true)
+        model.poll()
+
+        XCTAssertNil(model.frame)
+        XCTAssertEqual(source.framesTaken, 0)
+
+        model.setPresentationPaused(false)
+
+        XCTAssertEqual(model.frame?.generation, 1)
+        XCTAssertEqual(source.framesTaken, 1)
     }
 }

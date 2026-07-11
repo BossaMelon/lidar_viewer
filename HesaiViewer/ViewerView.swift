@@ -1,9 +1,16 @@
 import SwiftUI
 
+private struct SettingsPresentation: Identifiable {
+    let id = UUID()
+    let configuration: PointCloudConfiguration
+    let analysis: FrameAnalysis
+    let frame: RenderFrame?
+}
+
 struct ViewerView: View {
     @Environment(\.scenePhase) private var scenePhase
     @StateObject private var model = ViewerViewModel()
-    @State private var showingSettings = false
+    @State private var settingsPresentation: SettingsPresentation?
 
     var body: some View {
         ZStack {
@@ -37,7 +44,12 @@ struct ViewerView: View {
                 HStack {
                     Spacer()
                     Button {
-                        showingSettings = true
+                        model.setPresentationPaused(true)
+                        settingsPresentation = SettingsPresentation(
+                            configuration: model.configuration,
+                            analysis: model.analysis,
+                            frame: model.frame
+                        )
                     } label: {
                         Image(systemName: "slider.horizontal.3")
                             .font(.system(size: 17, weight: .semibold))
@@ -70,11 +82,13 @@ struct ViewerView: View {
                 model.stop()
             }
         }
-        .sheet(isPresented: $showingSettings) {
+        .sheet(item: $settingsPresentation, onDismiss: {
+            model.setPresentationPaused(false)
+        }) { presentation in
             ViewerSettingsView(
-                configuration: model.configuration,
-                analysis: model.analysis,
-                frame: model.frame,
+                configuration: presentation.configuration,
+                analysis: presentation.analysis,
+                frame: presentation.frame,
                 onApply: { configuration in
                     model.applyConfiguration(configuration)
                 }
