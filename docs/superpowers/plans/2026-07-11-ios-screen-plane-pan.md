@@ -23,7 +23,7 @@
 
 **Files:**
 - Modify: `HesaiViewer/Metal/PointCloudRenderer.swift`
-- Test: `HesaiViewerTests/PointCloudRendererTests.swift`
+- Create: `HesaiViewerTests/CameraTranslationTests.swift`
 
 **Interfaces:**
 - Consumes: `CameraState.yaw`, `CameraState.pitch`, `CameraState.distance`, and the current `MTKView` viewport size.
@@ -79,7 +79,7 @@ Run:
 DEVELOPER_DIR=/Applications/Xcode.app/Contents/Developer xcodebuild test \
   -project HesaiViewer.xcodeproj -scheme HesaiViewer \
   -destination 'platform=iOS Simulator,id=5D5ED413-C7B4-4F33-8A67-DAC9DB6C4399' \
-  -only-testing:HesaiViewerTests/PointCloudRendererTests
+  -only-testing:HesaiViewerTests/CameraTranslationTests
 ```
 
 Expected: compilation fails because `focus`, `screenUp`, or `translate(delta:viewportSize:)` does not exist.
@@ -116,12 +116,12 @@ Update `viewMatrix(camera:)` to multiply by a translation of `-camera.focus` aft
 
 - [ ] **Step 4: Run renderer tests**
 
-Run the command from Step 2. Expected: all `PointCloudRendererTests` pass.
+Run the command from Step 2. Expected: all `CameraTranslationTests` pass.
 
 - [ ] **Step 5: Commit camera translation**
 
 ```bash
-git add HesaiViewer/Metal/PointCloudRenderer.swift HesaiViewerTests/PointCloudRendererTests.swift
+git add HesaiViewer/Metal/PointCloudRenderer.swift HesaiViewerTests/CameraTranslationTests.swift HesaiViewer.xcodeproj/project.pbxproj
 git commit -m "feat: add camera screen-plane translation"
 ```
 
