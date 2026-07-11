@@ -20,6 +20,20 @@ final class CameraTranslationTests: XCTestCase {
         XCTAssertEqual(simd_dot(focusDelta, initial.screenUp), 0, accuracy: 0.0001)
     }
 
+    func testPositiveVerticalTranslationMovesFocusAlongScreenUp() throws {
+        let renderer = try makeRenderer()
+        let initial = renderer.camera
+
+        renderer.translate(
+            delta: CGSize(width: 0, height: 100),
+            viewportSize: CGSize(width: 800, height: 400)
+        )
+
+        let focusDelta = renderer.camera.focus - initial.focus
+        XCTAssertGreaterThan(simd_dot(focusDelta, initial.screenUp), 0)
+        XCTAssertEqual(simd_dot(focusDelta, initial.screenRight), 0, accuracy: 0.0001)
+    }
+
     func testTranslationScaleTracksCameraDistance() throws {
         let near = try makeRenderer()
         let far = try makeRenderer()
