@@ -9,30 +9,63 @@ final class ViewerViewModel: ObservableObject {
     @Published private(set) var receiverState = "Waiting for lidar data"
     @Published private(set) var configuration = PointCloudConfiguration()
     @Published private(set) var analysis = FrameAnalysis.empty
+    @Published private(set) var listeningPort: UInt16
 
-    private let source: PointFrameSource
+    private var source: PointFrameSource
+    private let sourceFactory: ((UInt16) -> PointFrameSource)?
+    private let persistsListeningPort: Bool
     private var timer: Timer?
     private var presentationTimes: [TimeInterval] = []
     private var presentationPaused = false
+    private var sourceStarted = false
 
-    init(source: PointFrameSource? = nil) {
+    private static let listeningPortKey = "udpListeningPort"
+
+    init(
+        source: PointFrameSource? = nil,
+        sourceFactory: ((UInt16) -> PointFrameSource)? = nil,
+        initialPort: UInt16 = AppConstants.udpPort
+    ) {
         if let source {
             self.source = source
+            self.sourceFactory = sourceFactory
+            self.listeningPort = initialPort
+            self.persistsListeningPort = false
+        } else if let sourceFactory {
+            self.source = sourceFactory(initialPort)
+            self.sourceFactory = sourceFactory
+            self.listeningPort = initialPort
+            self.persistsListeningPort = false
         } else if ProcessInfo.processInfo.arguments.contains("--synthetic-points") {
             self.source = SyntheticPointSource()
+            self.sourceFactory = nil
+            self.listeningPort = initialPort
+            self.persistsListeningPort = false
         } else {
-            self.source = NativePointFrameSource(port: AppConstants.udpPort)
+            let storedPort = UserDefaults.standard.integer(forKey: Self.listeningPortKey)
+            let port = UInt16(exactly: storedPort) ?? AppConstants.udpPort
+            let factory: (UInt16) -> PointFrameSource = { NativePointFrameSource(port: $0) }
+            self.source = factory(port)
+            self.sourceFactory = factory
+            self.listeningPort = port
+            self.persistsListeningPort = true
         }
         if ProcessInfo.processInfo.arguments.contains("--active-field-x") {
             configuration.activeField = .x
+        }
+        if ProcessInfo.processInfo.arguments.contains("--color-mode-jet") {
+            configuration.colorMode = .jet
         }
     }
 
     func start() {
         guard timer == nil else { return }
-        if let error = source.start() {
-            receiverState = error
-            return
+        if !sourceStarted {
+            if let error = source.start() {
+                receiverState = error
+                return
+            }
+            sourceStarted = true
         }
         UIApplication.shared.isIdleTimerDisabled = true
         poll()
@@ -45,7 +78,10 @@ final class ViewerViewModel: ObservableObject {
     func stop() {
         timer?.invalidate()
         timer = nil
-        source.stop()
+        if sourceStarted {
+            source.stop()
+            sourceStarted = false
+        }
         UIApplication.shared.isIdleTimerDisabled = false
         presentationTimes.removeAll()
         displayedFPS = 0
@@ -77,6 +113,28 @@ final class ViewerViewModel: ObservableObject {
         }
     }
 
+    func setListeningPort(_ port: UInt16) {
+        guard port > 0, port != listeningPort else { return }
+        let wasStarted = sourceStarted
+        timer?.invalidate()
+        timer = nil
+        if sourceStarted {
+            source.stop()
+            sourceStarted = false
+        }
+        if let sourceFactory {
+            source = sourceFactory(port)
+        }
+        listeningPort = port
+        if persistsListeningPort {
+            UserDefaults.standard.set(Int(port), forKey: Self.listeningPortKey)
+        }
+        clearPublishedState()
+        if wasStarted {
+            start()
+        }
+    }
+
     func applyConfiguration(_ value: PointCloudConfiguration) {
         configuration = value
         if let frame {
@@ -102,5 +160,14 @@ final class ViewerViewModel: ObservableObject {
             statistics.parseErrors.formatted(),
             statistics.uiReplaced.formatted()
         )
+    }
+
+    private func clearPublishedState() {
+        presentationTimes.removeAll()
+        displayedFPS = 0
+        frame = nil
+        statistics = ViewerStatistics()
+        analysis = .empty
+        receiverState = "Waiting for lidar data"
     }
 }

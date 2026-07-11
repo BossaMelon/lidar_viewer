@@ -5,6 +5,8 @@ private struct SettingsPresentation: Identifiable {
     let configuration: PointCloudConfiguration
     let analysis: FrameAnalysis
     let frame: RenderFrame?
+    let ipAddresses: [String]
+    let listeningPort: UInt16
 }
 
 struct ViewerView: View {
@@ -40,7 +42,7 @@ struct ViewerView: View {
             .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .topLeading)
             .allowsHitTesting(false)
 
-            VStack {
+            VStack(alignment: .trailing, spacing: 16) {
                 HStack {
                     Spacer()
                     Button {
@@ -48,7 +50,9 @@ struct ViewerView: View {
                         settingsPresentation = SettingsPresentation(
                             configuration: model.configuration,
                             analysis: model.analysis,
-                            frame: model.frame
+                            frame: model.frame,
+                            ipAddresses: NetworkInterfaceInfo.ipv4Addresses(),
+                            listeningPort: model.listeningPort
                         )
                     } label: {
                         Image(systemName: "slider.horizontal.3")
@@ -65,13 +69,9 @@ struct ViewerView: View {
                     )
                 }
                 Spacer()
+                ColorLegendView(configuration: model.configuration, analysis: model.analysis)
             }
-            .padding(10)
-
-            ColorLegendView(configuration: model.configuration, analysis: model.analysis)
-                .padding(.trailing, 12)
-                .padding(.bottom, 12)
-                .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .bottomTrailing)
+            .padding(12)
 
         }
         .background(Color.black)
@@ -89,8 +89,13 @@ struct ViewerView: View {
                 configuration: presentation.configuration,
                 analysis: presentation.analysis,
                 frame: presentation.frame,
+                ipAddresses: presentation.ipAddresses,
+                listeningPort: presentation.listeningPort,
                 onApply: { configuration in
                     model.applyConfiguration(configuration)
+                },
+                onSavePort: { port in
+                    model.setListeningPort(port)
                 }
             )
         }

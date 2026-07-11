@@ -104,4 +104,35 @@ final class ViewerViewModelTests: XCTestCase {
         XCTAssertEqual(model.frame?.generation, 1)
         XCTAssertEqual(source.framesTaken, 1)
     }
+
+    func testChangingPortRestartsReceiverOnNewPort() {
+        var sources: [UInt16: TestPointSource] = [:]
+        let model = ViewerViewModel(
+            sourceFactory: { port in
+                let source = TestPointSource()
+                sources[port] = source
+                return source
+            },
+            initialPort: 7505
+        )
+        model.start()
+
+        model.setListeningPort(7600)
+
+        XCTAssertEqual(model.listeningPort, 7600)
+        XCTAssertEqual(sources[7505]?.started, 1)
+        XCTAssertEqual(sources[7505]?.stopped, 1)
+        XCTAssertEqual(sources[7600]?.started, 1)
+        model.stop()
+    }
+
+    func testWifiAddressIsPreferredOverVpnAddresses() {
+        let addresses = NetworkInterfaceInfo.preferredIPv4Addresses(from: [
+            (interface: "utun0", address: "100.100.1.50"),
+            (interface: "en0", address: "192.168.50.183"),
+            (interface: "pdp_ip0", address: "10.1.2.3"),
+        ])
+
+        XCTAssertEqual(addresses, ["192.168.50.183"])
+    }
 }

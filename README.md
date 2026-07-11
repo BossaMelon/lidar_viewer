@@ -5,6 +5,7 @@ Native landscape point-cloud viewer for Hesai P128 / Pandar128E3X lidar data.
 ## Current Features
 
 - UDP reception on every local interface at port `7505`
+- Wi-Fi IPv4 display and an editable, persistent UDP listening port in Settings
 - P128 UDP protocol 1.4 structural validation and sequence-gap detection
 - calibrated XYZ conversion with firing-time angle compensation
 - azimuth-wrap complete-scan assembly without fixed packet counts
@@ -32,7 +33,7 @@ The deployment target is iOS 17. The current device target is an iPhone 13 Pro r
 
 ## Network Setup
 
-Connect the lidar by Ethernet to the same LAN used by the iPhone. Set the lidar destination IP to the iPhone's current LAN address and destination port to `7505`. Disable wireless client isolation on the access point. The app requests local-network permission on first use.
+Connect the lidar by Ethernet to the same LAN used by the iPhone. Open Settings to see the iPhone Wi-Fi address and current UDP listening port, then use those values as the lidar destination. The default port is `7505`; changing it restarts the receiver and persists across app launches. Disable wireless client isolation on the access point. The app requests local-network permission on first use.
 
 ## Recorded UDP Replay
 

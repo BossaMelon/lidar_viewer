@@ -35,27 +35,61 @@ struct ViewerSettingsView: View {
     @Environment(\.dismiss) private var dismiss
     @State private var draft: PointCloudConfiguration
     @State private var currentAnalysis: FrameAnalysis
+    @State private var portText: String
     let frame: RenderFrame?
+    let ipAddresses: [String]
     @State private var previewSession: SettingsPreviewSession
+    let onSavePort: (UInt16) -> Void
 
     init(
         configuration: PointCloudConfiguration,
         analysis: FrameAnalysis,
         frame: RenderFrame?,
-        onApply: @escaping (PointCloudConfiguration) -> Void
+        ipAddresses: [String],
+        listeningPort: UInt16,
+        onApply: @escaping (PointCloudConfiguration) -> Void,
+        onSavePort: @escaping (UInt16) -> Void
     ) {
         _draft = State(initialValue: configuration)
         _currentAnalysis = State(initialValue: analysis)
+        _portText = State(initialValue: String(listeningPort))
         _previewSession = State(initialValue: SettingsPreviewSession(
             original: configuration,
             apply: onApply
         ))
         self.frame = frame
+        self.ipAddresses = ipAddresses
+        self.onSavePort = onSavePort
     }
 
     var body: some View {
         NavigationStack {
             Form {
+                Section("Network") {
+                    LabeledContent("iPhone IP") {
+                        Text(ipAddresses.isEmpty ? "Unavailable" : ipAddresses.joined(separator: ", "))
+                            .font(.system(.body, design: .monospaced))
+                            .textSelection(.enabled)
+                            .accessibilityIdentifier("iPhone IP address")
+                    }
+                    HStack {
+                        Text("UDP port")
+                        Spacer()
+                        TextField("Port", text: $portText)
+                            .keyboardType(.numberPad)
+                            .multilineTextAlignment(.trailing)
+                            .font(.system(.body, design: .monospaced))
+                            .frame(width: 100)
+                            .textFieldStyle(.roundedBorder)
+                            .accessibilityIdentifier("UDP port")
+                    }
+                    if parsedPort == nil {
+                        Text("Enter a port from 1 to 65535")
+                            .font(.caption)
+                            .foregroundStyle(.red)
+                    }
+                }
+
                 Section("Rendering") {
                     LabeledContent("Point size") {
                         HStack {
@@ -114,6 +148,7 @@ struct ViewerSettingsView: View {
                 }
                 ToolbarItem(placement: .confirmationAction) {
                     Button("Save") { save() }
+                        .disabled(parsedPort == nil)
                 }
             }
         }
@@ -155,7 +190,14 @@ struct ViewerSettingsView: View {
         draft.pointSize.formatted(.number.precision(.fractionLength(1)))
     }
 
+    private var parsedPort: UInt16? {
+        guard let value = UInt16(portText), value > 0 else { return nil }
+        return value
+    }
+
     private func save() {
+        guard let port = parsedPort else { return }
+        onSavePort(port)
         previewSession.commit(draft)
         dismiss()
     }
