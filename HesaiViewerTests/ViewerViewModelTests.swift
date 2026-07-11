@@ -135,4 +135,10 @@ final class ViewerViewModelTests: XCTestCase {
 
         XCTAssertEqual(addresses, ["192.168.50.183"])
     }
+
+    func testMissingOrInvalidStoredPortUsesDefault() {
+        XCTAssertEqual(ViewerViewModel.resolvedListeningPort(storedValue: 0), 7505)
+        XCTAssertEqual(ViewerViewModel.resolvedListeningPort(storedValue: 65_536), 7505)
+        XCTAssertEqual(ViewerViewModel.resolvedListeningPort(storedValue: 7_600), 7_600)
+    }
 }

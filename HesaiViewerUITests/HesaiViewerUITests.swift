@@ -121,7 +121,8 @@ final class HesaiViewerUITests: XCTestCase {
 
         let port = app.textFields["UDP port"]
         XCTAssertTrue(port.waitForExistence(timeout: 2))
-        port.tap(withNumberOfTaps: 3, numberOfTouches: 1)
+        port.tap()
+        XCTAssertNotEqual(port.value as? String, "7505")
         port.typeText("7600")
         app.buttons["Save"].tap()
 

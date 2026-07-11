@@ -33,11 +33,13 @@ final class SettingsPreviewSession {
 
 struct ViewerSettingsView: View {
     @Environment(\.dismiss) private var dismiss
+    @FocusState private var portFieldFocused: Bool
     @State private var draft: PointCloudConfiguration
     @State private var currentAnalysis: FrameAnalysis
     @State private var portText: String
     let frame: RenderFrame?
     let ipAddresses: [String]
+    let originalListeningPort: UInt16
     @State private var previewSession: SettingsPreviewSession
     let onSavePort: (UInt16) -> Void
 
@@ -59,6 +61,7 @@ struct ViewerSettingsView: View {
         ))
         self.frame = frame
         self.ipAddresses = ipAddresses
+        self.originalListeningPort = listeningPort
         self.onSavePort = onSavePort
     }
 
@@ -81,6 +84,7 @@ struct ViewerSettingsView: View {
                             .font(.system(.body, design: .monospaced))
                             .frame(width: 100)
                             .textFieldStyle(.roundedBorder)
+                            .focused($portFieldFocused)
                             .accessibilityIdentifier("UDP port")
                     }
                     if parsedPort == nil {
@@ -163,6 +167,11 @@ struct ViewerSettingsView: View {
             draft.colorMinimum = nil
             draft.colorMaximum = nil
             currentAnalysis = frame.map { FrameAnalysis.analyze(frame: $0, field: field) } ?? .empty
+        }
+        .onChange(of: portFieldFocused) { _, focused in
+            if focused, portText == String(originalListeningPort) {
+                portText = ""
+            }
         }
     }
 

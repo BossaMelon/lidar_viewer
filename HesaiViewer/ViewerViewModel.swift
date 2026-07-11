@@ -43,7 +43,7 @@ final class ViewerViewModel: ObservableObject {
             self.persistsListeningPort = false
         } else {
             let storedPort = UserDefaults.standard.integer(forKey: Self.listeningPortKey)
-            let port = UInt16(exactly: storedPort) ?? AppConstants.udpPort
+            let port = Self.resolvedListeningPort(storedValue: storedPort)
             let factory: (UInt16) -> PointFrameSource = { NativePointFrameSource(port: $0) }
             self.source = factory(port)
             self.sourceFactory = factory
@@ -56,6 +56,13 @@ final class ViewerViewModel: ObservableObject {
         if ProcessInfo.processInfo.arguments.contains("--color-mode-jet") {
             configuration.colorMode = .jet
         }
+    }
+
+    static func resolvedListeningPort(storedValue: Int) -> UInt16 {
+        guard let port = UInt16(exactly: storedValue), port > 0 else {
+            return AppConstants.udpPort
+        }
+        return port
     }
 
     func start() {
