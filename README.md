@@ -27,7 +27,7 @@ xcodegen generate
 open HesaiViewer.xcodeproj
 ```
 
-The deployment target is iOS 17. The current device target is an iPhone 13 Pro running iOS 26. Select a personal development team in Xcode before installing on the phone.
+The deployment target is iOS 17. The current device target is an iPhone 13 Pro running iOS 26. Select a personal development team in Xcode before installing on the phone, then keep the phone unlocked with Developer Mode enabled during the first install.
 
 ## Network Setup
 
@@ -46,7 +46,16 @@ clang++ -std=c++17 -O2 -Wall -Wextra -Wpedantic \
   -o /tmp/hesai-host-core-tests && /tmp/hesai-host-core-tests
 ```
 
-Command Line Tools 26.6 is installed, but Xcode 26.6 still cannot load `IDESimulatorFoundation` on macOS 26.5.1 because the system `DVTDownloads.framework` is older than the Xcode plugin. Swift, Objective-C++, C++, and iOS SDK type checks can run directly, but simulator tests, Metal toolchain download, and full `xcodebuild` remain blocked until the available macOS 26.5.2 update is installed and the Mac restarts.
+Verified on macOS 26.5.2 with Xcode 26.6 and the iOS 26.5 Simulator runtime:
+
+- the complete Simulator app build succeeds;
+- all 7 unit tests pass;
+- both landscape UI tests pass;
+- the synthetic renderer displays all 200,000 points at 10 FPS with no UI replacements;
+- Xcode static analysis succeeds;
+- the unsigned iOS arm64 device build succeeds.
+
+The connected iPhone 13 Pro is paired, but the latest command-line install attempt could not mount its Developer Disk Image. Unlock the phone, confirm Developer Mode and trust prompts, then build once from Xcode before retrying command-line installation.
 
 ## Live Lidar Validation Pending
 
