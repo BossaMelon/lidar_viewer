@@ -11,10 +11,7 @@ struct MetalPointCloudView: UIViewRepresentable {
     func makeUIView(context: Context) -> MTKView {
         let view = MTKView(frame: .zero, device: MTLCreateSystemDefaultDevice())
         context.coordinator.renderer = PointCloudRenderer(view: view)
-        let pan = UIPanGestureRecognizer(target: context.coordinator, action: #selector(Coordinator.pan(_:)))
-        let pinch = UIPinchGestureRecognizer(target: context.coordinator, action: #selector(Coordinator.pinch(_:)))
-        view.addGestureRecognizer(pan)
-        view.addGestureRecognizer(pinch)
+        context.coordinator.installGestures(on: view)
         return view
     }
 
@@ -29,21 +26,51 @@ struct MetalPointCloudView: UIViewRepresentable {
     }
 
     @MainActor
-    final class Coordinator: NSObject {
+    final class Coordinator: NSObject, UIGestureRecognizerDelegate {
         var renderer: PointCloudRenderer?
-        private var lastPan = CGPoint.zero
 
-        @objc func pan(_ recognizer: UIPanGestureRecognizer) {
-            let position = recognizer.translation(in: recognizer.view)
-            if recognizer.state == .began { lastPan = .zero }
-            let delta = CGSize(width: position.x - lastPan.x, height: position.y - lastPan.y)
-            renderer?.orbit(delta: delta)
-            lastPan = position
+        func installGestures(on view: MTKView) {
+            let orbit = UIPanGestureRecognizer(target: self, action: #selector(orbit(_:)))
+            orbit.minimumNumberOfTouches = 1
+            orbit.maximumNumberOfTouches = 1
+
+            let translation = UIPanGestureRecognizer(target: self, action: #selector(translate(_:)))
+            translation.minimumNumberOfTouches = 2
+            translation.maximumNumberOfTouches = 2
+
+            let pinch = UIPinchGestureRecognizer(target: self, action: #selector(pinch(_:)))
+            for recognizer in [orbit, translation, pinch] {
+                recognizer.delegate = self
+                view.addGestureRecognizer(recognizer)
+            }
         }
 
-        @objc func pinch(_ recognizer: UIPinchGestureRecognizer) {
+        @objc private func orbit(_ recognizer: UIPanGestureRecognizer) {
+            guard let view = recognizer.view else { return }
+            let delta = recognizer.translation(in: view)
+            renderer?.orbit(delta: CGSize(width: delta.x, height: delta.y))
+            recognizer.setTranslation(.zero, in: view)
+        }
+
+        @objc private func translate(_ recognizer: UIPanGestureRecognizer) {
+            guard let view = recognizer.view else { return }
+            let delta = recognizer.translation(in: view)
+            renderer?.translate(delta: CGSize(width: delta.x, height: delta.y), viewportSize: view.bounds.size)
+            recognizer.setTranslation(.zero, in: view)
+        }
+
+        @objc private func pinch(_ recognizer: UIPinchGestureRecognizer) {
             renderer?.zoom(scale: recognizer.scale)
             recognizer.scale = 1
+        }
+
+        func gestureRecognizer(
+            _ gestureRecognizer: UIGestureRecognizer,
+            shouldRecognizeSimultaneouslyWith otherGestureRecognizer: UIGestureRecognizer
+        ) -> Bool {
+            let pair = [gestureRecognizer, otherGestureRecognizer]
+            return pair.contains { $0 is UIPinchGestureRecognizer }
+                && pair.contains { ($0 as? UIPanGestureRecognizer)?.minimumNumberOfTouches == 2 }
         }
 
     }
