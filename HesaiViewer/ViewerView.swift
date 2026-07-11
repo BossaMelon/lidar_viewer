@@ -46,6 +46,11 @@ struct ViewerView: View {
                             .clipShape(Circle())
                     }
                     .accessibilityLabel("Point cloud settings")
+                    .accessibilityValue(
+                        model.configuration.pointSize.formatted(
+                            .number.precision(.fractionLength(1))
+                        )
+                    )
                 }
                 Spacer()
             }
@@ -70,7 +75,7 @@ struct ViewerView: View {
                 configuration: model.configuration,
                 analysis: model.analysis,
                 frame: model.frame,
-                onSave: { configuration in
+                onApply: { configuration in
                     model.applyConfiguration(configuration)
                 }
             )

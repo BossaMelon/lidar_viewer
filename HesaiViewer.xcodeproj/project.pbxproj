@@ -31,6 +31,7 @@
 		D150AB80908A4721A6660189 /* SyntheticPointSourceTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 072D68B255EF321A7977DE1D /* SyntheticPointSourceTests.swift */; };
 		D38B130A68A0508480CBEA98 /* HesaiViewerUITests.swift in Sources */ = {isa = PBXBuildFile; fileRef = D46963CB8BBF403C1071A279 /* HesaiViewerUITests.swift */; };
 		DD3EEFA91199B259EA79D392 /* CameraTranslationTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = C25F49136213B39604437D2F /* CameraTranslationTests.swift */; };
+		F1A2B3C4D5E60718293A4B5C /* SettingsPreviewSessionTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = F1A2B3C4D5E60718293A4B5D /* SettingsPreviewSessionTests.swift */; };
 		E5D7A9D9E065F8A3B22915B1 /* MetalKit.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 90BF813899A9884023A03E21 /* MetalKit.framework */; };
 		E73BBDDE7DF513DC762073D7 /* PointCloudShaders.metal in Sources */ = {isa = PBXBuildFile; fileRef = BA9E5E3639D34441533A2B48 /* PointCloudShaders.metal */; };
 		E8018063B87E743204F800F6 /* PointCloudRendererTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3F30F60156001E50AD36F805 /* PointCloudRendererTests.swift */; };
@@ -91,6 +92,7 @@
 		D1FCFB54705B68FA3682352A /* MetalPointCloudViewTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MetalPointCloudViewTests.swift; sourceTree = "<group>"; };
 		D46963CB8BBF403C1071A279 /* HesaiViewerUITests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HesaiViewerUITests.swift; sourceTree = "<group>"; };
 		D4B43434FFB641742E49533B /* FrameAssemblerTests.mm */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.objcpp; path = FrameAssemblerTests.mm; sourceTree = "<group>"; };
+		F1A2B3C4D5E60718293A4B5D /* SettingsPreviewSessionTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SettingsPreviewSessionTests.swift; sourceTree = "<group>"; };
 		DA6A640110833AE588A9AB2B /* P128Bridge.mm */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.objcpp; path = P128Bridge.mm; sourceTree = "<group>"; };
 		E19D9DEC754A8F5188DB39B3 /* P128Bridge.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = P128Bridge.h; sourceTree = "<group>"; };
 		EBD463830C72485316967BC3 /* PointCloudFrame.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PointCloudFrame.swift; sourceTree = "<group>"; };
@@ -141,6 +143,7 @@
 				3F30F60156001E50AD36F805 /* PointCloudRendererTests.swift */,
 				8F43B4781DF18AE07D0DC7D3 /* ProjectSmokeTests.swift */,
 				072D68B255EF321A7977DE1D /* SyntheticPointSourceTests.swift */,
+				F1A2B3C4D5E60718293A4B5D /* SettingsPreviewSessionTests.swift */,
 				1FD5FC85EE253299DB406AE1 /* ViewerViewModelTests.swift */,
 			);
 			path = HesaiViewerTests;
@@ -363,6 +366,7 @@
 				E8018063B87E743204F800F6 /* PointCloudRendererTests.swift in Sources */,
 				54FD335C62D13D20E916A2A0 /* ProjectSmokeTests.swift in Sources */,
 				D150AB80908A4721A6660189 /* SyntheticPointSourceTests.swift in Sources */,
+				F1A2B3C4D5E60718293A4B5C /* SettingsPreviewSessionTests.swift in Sources */,
 				38DEA72B4E7834C5BDDB18A4 /* ViewerViewModelTests.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;

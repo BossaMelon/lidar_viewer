@@ -1,22 +1,56 @@
 import SwiftUI
 
+final class SettingsPreviewSession {
+    private let original: PointCloudConfiguration
+    private let apply: (PointCloudConfiguration) -> Void
+    private var isFinished = false
+
+    init(
+        original: PointCloudConfiguration,
+        apply: @escaping (PointCloudConfiguration) -> Void
+    ) {
+        self.original = original
+        self.apply = apply
+    }
+
+    func preview(_ configuration: PointCloudConfiguration) {
+        guard !isFinished else { return }
+        apply(configuration)
+    }
+
+    func commit(_ configuration: PointCloudConfiguration) {
+        guard !isFinished else { return }
+        apply(configuration)
+        isFinished = true
+    }
+
+    func restoreIfNeeded() {
+        guard !isFinished else { return }
+        apply(original)
+        isFinished = true
+    }
+}
+
 struct ViewerSettingsView: View {
     @Environment(\.dismiss) private var dismiss
     @State private var draft: PointCloudConfiguration
     @State private var currentAnalysis: FrameAnalysis
     let frame: RenderFrame?
-    let onSave: (PointCloudConfiguration) -> Void
+    @State private var previewSession: SettingsPreviewSession
 
     init(
         configuration: PointCloudConfiguration,
         analysis: FrameAnalysis,
         frame: RenderFrame?,
-        onSave: @escaping (PointCloudConfiguration) -> Void
+        onApply: @escaping (PointCloudConfiguration) -> Void
     ) {
         _draft = State(initialValue: configuration)
         _currentAnalysis = State(initialValue: analysis)
+        _previewSession = State(initialValue: SettingsPreviewSession(
+            original: configuration,
+            apply: onApply
+        ))
         self.frame = frame
-        self.onSave = onSave
     }
 
     var body: some View {
@@ -30,6 +64,9 @@ struct ViewerSettingsView: View {
                             Text(draft.pointSize.formatted(.number.precision(.fractionLength(1))))
                                 .monospacedDigit()
                                 .frame(width: 36, alignment: .trailing)
+                                .accessibilityLabel("Point size value")
+                                .accessibilityValue(pointSizeText)
+                                .accessibilityIdentifier("Point size value")
                         }
                     }
                     Picker("Active field", selection: $draft.activeField) {
@@ -79,7 +116,10 @@ struct ViewerSettingsView: View {
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
                 ToolbarItem(placement: .cancellationAction) {
-                    Button("Cancel") { dismiss() }
+                    Button("Cancel") {
+                        previewSession.restoreIfNeeded()
+                        dismiss()
+                    }
                 }
                 ToolbarItem(placement: .confirmationAction) {
                     Button("Save") { save() }
@@ -87,6 +127,12 @@ struct ViewerSettingsView: View {
             }
         }
         .presentationDetents([.large])
+        .onDisappear {
+            previewSession.restoreIfNeeded()
+        }
+        .onChange(of: draft) { _, configuration in
+            previewSession.preview(configuration)
+        }
         .onChange(of: draft.activeField) { _, field in
             draft.colorMinimum = nil
             draft.colorMaximum = nil
@@ -114,8 +160,12 @@ struct ViewerSettingsView: View {
         return "\(minimum.formatted(.number.precision(.fractionLength(3)))) ... \(maximum.formatted(.number.precision(.fractionLength(3))))"
     }
 
+    private var pointSizeText: String {
+        draft.pointSize.formatted(.number.precision(.fractionLength(1)))
+    }
+
     private func save() {
-        onSave(draft)
+        previewSession.commit(draft)
         dismiss()
     }
 }

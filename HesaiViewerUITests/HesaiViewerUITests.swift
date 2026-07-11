@@ -36,4 +36,27 @@ final class HesaiViewerUITests: XCTestCase {
         XCTAssertFalse(app.staticTexts["Filter"].exists)
         XCTAssertFalse(app.staticTexts["Selection"].exists)
     }
+
+    @MainActor
+    func testCancelRestoresPreviewedPointSize() {
+        let app = XCUIApplication()
+        XCUIDevice.shared.orientation = .landscapeLeft
+        app.launchArguments = ["--synthetic-points"]
+        app.launch()
+        let settings = app.buttons["Point cloud settings"]
+        XCTAssertTrue(settings.waitForExistence(timeout: 5))
+        settings.tap()
+
+        let slider = app.sliders["Point size"]
+        XCTAssertTrue(slider.waitForExistence(timeout: 2))
+        slider.adjust(toNormalizedSliderPosition: 0.4)
+        let pointSizeValue = app.descendants(matching: .any)["Point size value"]
+        XCTAssertTrue(pointSizeValue.waitForExistence(timeout: 2))
+        XCTAssertNotEqual(pointSizeValue.value as? String, "2.0")
+        app.buttons["Cancel"].tap()
+
+        XCTAssertTrue(settings.waitForExistence(timeout: 2))
+        XCTAssertEqual(settings.value as? String, "2.0")
+    }
+
 }
