@@ -33,6 +33,9 @@ final class HesaiViewerUITests: XCTestCase {
         XCTAssertTrue(app.buttons.matching(
             NSPredicate(format: "label BEGINSWITH 'Color mode,'")
         ).firstMatch.exists)
+        XCTAssertEqual(app.sliders.count, 1)
+        XCTAssertTrue(app.descendants(matching: .any)["Minimum range handle"].exists)
+        XCTAssertTrue(app.descendants(matching: .any)["Maximum range handle"].exists)
         XCTAssertFalse(app.descendants(matching: .any)["Filter"].exists)
         XCTAssertFalse(app.descendants(matching: .any)["Selection"].exists)
     }
@@ -58,6 +61,26 @@ final class HesaiViewerUITests: XCTestCase {
 
         XCTAssertTrue(settings.waitForExistence(timeout: 2))
         XCTAssertEqual(settings.value as? String, "2.0")
+    }
+
+    @MainActor
+    func testHistogramMinimumHandleDragsDirectly() {
+        let app = XCUIApplication()
+        XCUIDevice.shared.orientation = .landscapeLeft
+        app.launchArguments = ["--synthetic-points", "--active-field-x"]
+        app.launch()
+        let settings = app.buttons["Point cloud settings"]
+        XCTAssertTrue(settings.waitForExistence(timeout: 5))
+        settings.tap()
+
+        let handle = app.descendants(matching: .any)["Minimum range handle"]
+        XCTAssertTrue(handle.waitForExistence(timeout: 2))
+        let originalValue = handle.value as? String
+        let start = handle.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.5))
+        let end = handle.coordinate(withNormalizedOffset: CGVector(dx: 3.5, dy: 0.5))
+        start.press(forDuration: 0.1, thenDragTo: end)
+
+        XCTAssertNotEqual(handle.value as? String, originalValue)
     }
 
     @MainActor

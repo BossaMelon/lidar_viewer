@@ -87,23 +87,10 @@ struct ViewerSettingsView: View {
                         histogram: currentAnalysis.histogram,
                         minimum: currentAnalysis.minimum,
                         maximum: currentAnalysis.maximum,
-                        selectedMinimum: draft.colorMinimum ?? currentAnalysis.minimum,
-                        selectedMaximum: draft.colorMaximum ?? currentAnalysis.maximum
+                        selectedMinimum: minimumBinding,
+                        selectedMaximum: maximumBinding
                     )
                     .frame(height: 120)
-
-                    LabeledContent("Minimum") {
-                        Slider(
-                            value: minimumBinding,
-                            in: currentAnalysis.minimum...max(currentAnalysis.minimum.nextUp, currentAnalysis.maximum)
-                        )
-                    }
-                    LabeledContent("Maximum") {
-                        Slider(
-                            value: maximumBinding,
-                            in: currentAnalysis.minimum...max(currentAnalysis.minimum.nextUp, currentAnalysis.maximum)
-                        )
-                    }
                     HStack {
                         Text(rangeText).font(.caption.monospacedDigit())
                         Spacer()
@@ -178,33 +165,70 @@ private struct HistogramView: View {
     let histogram: [Int]
     let minimum: Float
     let maximum: Float
-    let selectedMinimum: Float
-    let selectedMaximum: Float
+    @Binding var selectedMinimum: Float
+    @Binding var selectedMaximum: Float
 
     var body: some View {
-        Canvas { context, size in
-            context.fill(Path(CGRect(origin: .zero, size: size)), with: .color(.black.opacity(0.85)))
-            guard let peak = histogram.max(), peak > 0 else { return }
-            let width = size.width / CGFloat(histogram.count)
-            for (index, count) in histogram.enumerated() {
-                let height = size.height * 0.8 * CGFloat(count) / CGFloat(peak)
-                let rect = CGRect(
-                    x: CGFloat(index) * width,
-                    y: size.height - height,
-                    width: max(1, width - 1),
-                    height: height
+        GeometryReader { proxy in
+            ZStack {
+                Canvas { context, size in
+                    context.fill(Path(CGRect(origin: .zero, size: size)), with: .color(.black.opacity(0.85)))
+                    guard let peak = histogram.max(), peak > 0 else { return }
+                    let width = size.width / CGFloat(histogram.count)
+                    for (index, count) in histogram.enumerated() {
+                        let height = size.height * 0.8 * CGFloat(count) / CGFloat(peak)
+                        let rect = CGRect(
+                            x: CGFloat(index) * width,
+                            y: size.height - height,
+                            width: max(1, width - 1),
+                            height: height
+                        )
+                        context.fill(Path(rect), with: .color(.white.opacity(0.75)))
+                    }
+                }
+
+                rangeHandle(
+                    value: $selectedMinimum,
+                    limit: selectedMaximum,
+                    isMinimum: true,
+                    size: proxy.size
                 )
-                context.fill(Path(rect), with: .color(.white.opacity(0.75)))
+                rangeHandle(
+                    value: $selectedMaximum,
+                    limit: selectedMinimum,
+                    isMinimum: false,
+                    size: proxy.size
+                )
             }
-            let span = max(maximum - minimum, Float.leastNonzeroMagnitude)
-            for value in [selectedMinimum, selectedMaximum] {
-                let x = CGFloat((value - minimum) / span) * size.width
-                var path = Path()
-                path.move(to: CGPoint(x: x, y: 0))
-                path.addLine(to: CGPoint(x: x, y: size.height))
-                context.stroke(path, with: .color(.yellow), lineWidth: 2)
-            }
+            .coordinateSpace(name: "histogram-range")
         }
         .clipShape(RoundedRectangle(cornerRadius: 6))
+    }
+
+    private func rangeHandle(
+        value: Binding<Float>,
+        limit: Float,
+        isMinimum: Bool,
+        size: CGSize
+    ) -> some View {
+        let width = size.width
+        let span = max(maximum - minimum, Float.leastNonzeroMagnitude)
+        let fraction = min(1, max(0, (value.wrappedValue - minimum) / span))
+        return Rectangle()
+            .fill(.yellow)
+            .frame(width: 3)
+            .frame(width: 44)
+            .contentShape(Rectangle())
+            .position(x: CGFloat(fraction) * width, y: size.height / 2)
+            .gesture(
+                DragGesture(minimumDistance: 0, coordinateSpace: .named("histogram-range"))
+                    .onChanged { gesture in
+                        let rawValue = minimum + Float(min(1, max(0, gesture.location.x / width))) * span
+                        value.wrappedValue = isMinimum ? min(rawValue, limit) : max(rawValue, limit)
+                    }
+            )
+            .accessibilityLabel(isMinimum ? "Minimum range handle" : "Maximum range handle")
+            .accessibilityValue(value.wrappedValue.formatted(.number.precision(.fractionLength(3))))
+            .accessibilityIdentifier(isMinimum ? "Minimum range handle" : "Maximum range handle")
     }
 }

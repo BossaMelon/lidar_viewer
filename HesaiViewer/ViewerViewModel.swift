@@ -22,6 +22,9 @@ final class ViewerViewModel: ObservableObject {
         } else {
             self.source = NativePointFrameSource(port: AppConstants.udpPort)
         }
+        if ProcessInfo.processInfo.arguments.contains("--active-field-x") {
+            configuration.activeField = .x
+        }
     }
 
     func start() {
