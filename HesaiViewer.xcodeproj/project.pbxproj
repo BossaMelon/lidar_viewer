@@ -7,6 +7,7 @@
 	objects = {
 
 /* Begin PBXBuildFile section */
+		A1B2C3D4E5F60718293A4B5C /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = A1B2C3D4E5F60718293A4B5D /* Assets.xcassets */; };
 		0710FEDBB3C54FCF4FB87926 /* PointCloudRenderer.swift in Sources */ = {isa = PBXBuildFile; fileRef = 21AD14BE2FFCFF0FA32BFE28 /* PointCloudRenderer.swift */; };
 		0983651D9AB40BE05B224282 /* HesaiViewerApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8FC86A58F5D80562AC399045 /* HesaiViewerApp.swift */; };
 		15AF3C340556B7BE7E2A0358 /* ColorLegendView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9AF547C5FC15B3CC65D0C765 /* ColorLegendView.swift */; };
@@ -56,6 +57,7 @@
 /* End PBXContainerItemProxy section */
 
 /* Begin PBXFileReference section */
+		A1B2C3D4E5F60718293A4B5D /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
 		0226037C69CFC2F8AC99FB76 /* P128Converter.hpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.h; path = P128Converter.hpp; sourceTree = "<group>"; };
 		02975C3BB08E1B2A5E66E1B2 /* SyntheticPointSource.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SyntheticPointSource.swift; sourceTree = "<group>"; };
 		0439C3FA5B16604E7AF2A1FD /* ViewerSettingsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ViewerSettingsView.swift; sourceTree = "<group>"; };
@@ -197,6 +199,7 @@
 		CAAD84CCFC8C32EB7EFF1C6F /* HesaiViewer */ = {
 			isa = PBXGroup;
 			children = (
+				A1B2C3D4E5F60718293A4B5D /* Assets.xcassets */,
 				9AF547C5FC15B3CC65D0C765 /* ColorLegendView.swift */,
 				24BF2DCF90D356C75C25CD8D /* HesaiViewer-Bridging-Header.h */,
 				8FC86A58F5D80562AC399045 /* HesaiViewerApp.swift */,
@@ -232,6 +235,7 @@
 			buildPhases = (
 				510BECBD863C39DDDD26DDB4 /* Sources */,
 				0CC1C7339ACD50EE663E4C40 /* Frameworks */,
+				A1B2C3D4E5F60718293A4B5E /* Resources */,
 			);
 			buildRules = (
 			);
@@ -321,6 +325,17 @@
 			);
 		};
 /* End PBXProject section */
+
+/* Begin PBXResourcesBuildPhase section */
+		A1B2C3D4E5F60718293A4B5E /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				A1B2C3D4E5F60718293A4B5C /* Assets.xcassets in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXResourcesBuildPhase section */
 
 /* Begin PBXSourcesBuildPhase section */
 		510BECBD863C39DDDD26DDB4 /* Sources */ = {
