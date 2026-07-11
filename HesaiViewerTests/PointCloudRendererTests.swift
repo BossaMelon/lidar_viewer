@@ -4,12 +4,16 @@ import XCTest
 
 @MainActor
 final class PointCloudRendererTests: XCTestCase {
-    func testDefaultCameraUsesFixedTenMeterDistance() throws {
+    func testDefaultCameraUsesFiveMeterBevFacingPositiveXTowardScreenRight() throws {
         let device = try XCTUnwrap(MTLCreateSystemDefaultDevice())
         let view = MTKView(frame: .zero, device: device)
         let renderer = try XCTUnwrap(PointCloudRenderer(view: view))
 
-        XCTAssertEqual(renderer.camera.distance, 10)
+        XCTAssertEqual(renderer.camera.distance, 5)
+        XCTAssertEqual(renderer.camera.pitch, 0)
+        XCTAssertEqual(renderer.camera.yaw, 0)
+        XCTAssertEqual(renderer.camera.screenRight, SIMD3<Float>(1, 0, 0))
+        XCTAssertEqual(renderer.camera.screenUp, SIMD3<Float>(0, 1, 0))
     }
 
     func testEachPointFrameUsesAnImmutableMetalBuffer() throws {

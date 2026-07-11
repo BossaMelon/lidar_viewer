@@ -2,9 +2,9 @@ import MetalKit
 import simd
 
 struct CameraState: Equatable {
-    var yaw: Float = -.pi / 4
-    var pitch: Float = -.pi / 3
-    var distance: Float = 10
+    var yaw: Float = 0
+    var pitch: Float = 0
+    var distance: Float = 5
     var focus = SIMD3<Float>.zero
 
     var screenRight: SIMD3<Float> {
@@ -126,7 +126,7 @@ final class PointCloudRenderer: NSObject, MTKViewDelegate {
 
     func orbit(delta: CGSize) {
         camera.yaw += Float(delta.width) * 0.006
-        camera.pitch = min(-0.05, max(-1.52, camera.pitch + Float(delta.height) * 0.006))
+        camera.pitch = min(0, max(-1.52, camera.pitch + Float(delta.height) * 0.006))
     }
 
     func zoom(scale: CGFloat) {
