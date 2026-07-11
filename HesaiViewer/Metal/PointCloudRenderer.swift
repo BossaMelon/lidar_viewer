@@ -45,7 +45,6 @@ final class PointCloudRenderer: NSObject, MTKViewDelegate {
     private var axisBuffer: MTLBuffer?
     private var projection = matrix_identity_float4x4
     private(set) var camera = CameraState()
-    private var isInitialCameraFitPending = true
     var configuration = PointCloudConfiguration()
     var analysis = FrameAnalysis.empty
     private(set) var generation: UInt64 = 0
@@ -108,7 +107,6 @@ final class PointCloudRenderer: NSObject, MTKViewDelegate {
     func update(frame: RenderFrame) {
         guard frame.generation != generation else { return }
         generation = frame.generation
-        fitInitialCameraIfNeeded(frame: frame)
         pointCount = frame.pointCount
         pointBuffer = frame.vertices.withUnsafeBytes { bytes in
             guard let source = bytes.baseAddress, !bytes.isEmpty else { return nil }
@@ -127,18 +125,15 @@ final class PointCloudRenderer: NSObject, MTKViewDelegate {
     }
 
     func orbit(delta: CGSize) {
-        isInitialCameraFitPending = false
         camera.yaw += Float(delta.width) * 0.006
         camera.pitch = min(-0.05, max(-1.52, camera.pitch + Float(delta.height) * 0.006))
     }
 
     func zoom(scale: CGFloat) {
-        isInitialCameraFitPending = false
         camera.distance = min(150, max(1, camera.distance / Float(scale)))
     }
 
     func translate(delta: CGSize, viewportSize: CGSize) {
-        isInitialCameraFitPending = false
         guard viewportSize.height > 0 else { return }
         let worldPerPixel = 2 * camera.distance * tan(Float.pi / 6) / Float(viewportSize.height)
         camera.focus -= camera.screenRight * Float(delta.width) * worldPerPixel
@@ -201,33 +196,6 @@ final class PointCloudRenderer: NSObject, MTKViewDelegate {
             length: vertices.count * MemoryLayout<AxisVertex>.stride,
             options: .storageModeShared
         )
-    }
-
-    private func fitInitialCameraIfNeeded(frame: RenderFrame) {
-        guard isInitialCameraFitPending, frame.pointCount > 0 else { return }
-        let stride = MemoryLayout<RenderPoint>.stride
-        guard frame.vertices.count >= frame.pointCount * stride else { return }
-
-        var radii = [Float]()
-        radii.reserveCapacity(frame.pointCount)
-        frame.vertices.withUnsafeBytes { bytes in
-            for index in 0..<frame.pointCount {
-                let point = bytes.loadUnaligned(
-                    fromByteOffset: index * stride,
-                    as: RenderPoint.self
-                )
-                guard point.x.isFinite, point.y.isFinite, point.z.isFinite else { continue }
-                let radius = hypot(hypot(point.x, point.y), point.z)
-                guard radius.isFinite else { continue }
-                radii.append(radius)
-            }
-        }
-        guard !radii.isEmpty else { return }
-
-        radii.sort()
-        let percentileIndex = Int(floor(Float(radii.count - 1) * 0.95))
-        camera.distance = min(150, max(5, radii[percentileIndex] * 1.5))
-        isInitialCameraFitPending = false
     }
 }
 
