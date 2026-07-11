@@ -5,6 +5,15 @@ struct CameraState: Equatable {
     var yaw: Float = -.pi / 4
     var pitch: Float = -.pi / 3
     var distance: Float = 8
+    var focus = SIMD3<Float>.zero
+
+    var screenRight: SIMD3<Float> {
+        SIMD3(cos(yaw), -sin(yaw), 0)
+    }
+
+    var screenUp: SIMD3<Float> {
+        SIMD3(cos(pitch) * sin(yaw), cos(pitch) * cos(yaw), -sin(pitch))
+    }
 }
 
 private struct CameraUniforms {
@@ -124,6 +133,13 @@ final class PointCloudRenderer: NSObject, MTKViewDelegate {
         camera.distance = min(150, max(1, camera.distance / Float(scale)))
     }
 
+    func translate(delta: CGSize, viewportSize: CGSize) {
+        guard viewportSize.height > 0 else { return }
+        let worldPerPixel = 2 * camera.distance * tan(Float.pi / 6) / Float(viewportSize.height)
+        camera.focus -= camera.screenRight * Float(delta.width) * worldPerPixel
+        camera.focus += camera.screenUp * Float(delta.height) * worldPerPixel
+    }
+
     func mtkView(_ view: MTKView, drawableSizeWillChange size: CGSize) {
         let aspect = Float(max(size.width, 1) / max(size.height, 1))
         projection = perspective(fovY: .pi / 3, aspect: aspect, near: 0.05, far: 500)
@@ -206,5 +222,7 @@ private func viewMatrix(camera: CameraState) -> simd_float4x4 {
                                   SIMD4<Float>(0, 0, 0, 1))
     var translation = matrix_identity_float4x4
     translation.columns.3.z = -camera.distance
-    return translation * rotationX * rotationZ
+    var focusTranslation = matrix_identity_float4x4
+    focusTranslation.columns.3 = SIMD4(-camera.focus, 1)
+    return translation * rotationX * rotationZ * focusTranslation
 }
