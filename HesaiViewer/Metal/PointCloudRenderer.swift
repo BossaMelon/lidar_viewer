@@ -4,7 +4,7 @@ import simd
 struct CameraState: Equatable {
     var yaw: Float = -.pi / 4
     var pitch: Float = -.pi / 3
-    var distance: Float = 8
+    var distance: Float = 10
     var focus = SIMD3<Float>.zero
 
     var screenRight: SIMD3<Float> {

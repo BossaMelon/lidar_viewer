@@ -4,12 +4,12 @@ import XCTest
 
 @MainActor
 final class PointCloudRendererTests: XCTestCase {
-    func testDefaultCameraFitsIndoorLidarScene() throws {
+    func testDefaultCameraUsesFixedTenMeterDistance() throws {
         let device = try XCTUnwrap(MTLCreateSystemDefaultDevice())
         let view = MTKView(frame: .zero, device: device)
         let renderer = try XCTUnwrap(PointCloudRenderer(view: view))
 
-        XCTAssertEqual(renderer.camera.distance, 8)
+        XCTAssertEqual(renderer.camera.distance, 10)
     }
 
     func testEachPointFrameUsesAnImmutableMetalBuffer() throws {
