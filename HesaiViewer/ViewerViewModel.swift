@@ -32,7 +32,8 @@ final class ViewerViewModel: ObservableObject {
         }
         UIApplication.shared.isIdleTimerDisabled = true
         poll()
-        timer = Timer.scheduledTimer(withTimeInterval: 0.1, repeats: true) { [weak self] _ in
+        let pollInterval = 1.0 / Double(AppConstants.targetFramesPerSecond)
+        timer = Timer.scheduledTimer(withTimeInterval: pollInterval, repeats: true) { [weak self] _ in
             Task { @MainActor in self?.poll() }
         }
     }
@@ -44,6 +45,10 @@ final class ViewerViewModel: ObservableObject {
         UIApplication.shared.isIdleTimerDisabled = false
         presentationTimes.removeAll()
         displayedFPS = 0
+        frame = nil
+        statistics = ViewerStatistics()
+        analysis = .empty
+        receiverState = "Waiting for lidar data"
     }
 
     func poll() {

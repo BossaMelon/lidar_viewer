@@ -47,4 +47,46 @@ hesai::ParsedPacket parsePacket(
     XCTAssertEqual(assembler.statistics().droppedScans, 1u);
 }
 
+- (void)testDuplicateAndOutOfOrderPacketsAreIgnored {
+    hesai::P128Parser parser;
+    hesai::FrameAssembler assembler;
+    XCTAssertFalse(assembler.add(parsePacket(parser, 25000, 26000, 10)).has_value());
+    XCTAssertFalse(assembler.add(parsePacket(parser, 27000, 8300, 11)).has_value());
+
+    XCTAssertFalse(assembler.add(parsePacket(parser, 27000, 8300, 11)).has_value());
+    XCTAssertFalse(assembler.add(parsePacket(parser, 27000, 8300, 10)).has_value());
+    XCTAssertEqual(assembler.statistics().sequenceGaps, 0u);
+    XCTAssertEqual(assembler.statistics().currentFrameBlocks, 1u);
+
+    XCTAssertFalse(assembler.add(parsePacket(parser, 10000, 20000, 12)).has_value());
+    const auto frame = assembler.add(parsePacket(parser, 27000, 8300, 13));
+    XCTAssertTrue(frame.has_value());
+    XCTAssertEqual(frame->blockCount, 4u);
+}
+
+- (void)testSequenceGapCountsMissingPackets {
+    hesai::P128Parser parser;
+    hesai::FrameAssembler assembler;
+    XCTAssertFalse(assembler.add(parsePacket(parser, 25000, 26000, 20)).has_value());
+    XCTAssertFalse(assembler.add(parsePacket(parser, 27000, 8300, 21)).has_value());
+    XCTAssertFalse(assembler.add(parsePacket(parser, 10000, 20000, 25)).has_value());
+    XCTAssertEqual(assembler.statistics().sequenceGaps, 3u);
+}
+
+- (void)testLargeBackwardSequenceJumpResynchronizesAfterSensorRestart {
+    hesai::P128Parser parser;
+    hesai::FrameAssembler assembler;
+    XCTAssertFalse(assembler.add(parsePacket(parser, 25000, 26000, 99998)).has_value());
+    XCTAssertFalse(assembler.add(parsePacket(parser, 27000, 8300, 99999)).has_value());
+
+    XCTAssertFalse(assembler.add(parsePacket(parser, 10000, 20000, 0)).has_value());
+    XCTAssertFalse(assembler.add(parsePacket(parser, 27000, 8300, 1)).has_value());
+    XCTAssertFalse(assembler.add(parsePacket(parser, 10000, 20000, 2)).has_value());
+    const auto frame = assembler.add(parsePacket(parser, 27000, 8300, 3));
+
+    XCTAssertTrue(frame.has_value());
+    XCTAssertEqual(frame->blockCount, 4u);
+    XCTAssertEqual(assembler.statistics().droppedScans, 1u);
+}
+
 @end

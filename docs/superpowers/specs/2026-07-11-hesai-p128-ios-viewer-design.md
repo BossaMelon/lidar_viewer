@@ -39,15 +39,16 @@ The C++ core has no dependency on Swift, Objective-C, iOS frameworks, pybind11, 
 The pure C++ core:
 
 - validates the P128 UDP marker, protocol version 1.4, packet layout, flags, and sequence field;
+- locates body and tail CRC fields but, like Hesai SDK 2.0's UDP 1.4 parser, does not validate their values;
 - rejects protocol status distance codes below raw value 75;
 - applies the P128 elevation calibration, azimuth offsets, and firing-time angle compensation;
-- outputs tightly packed `PointXYZI` values containing four `float` fields;
+- outputs tightly packed `PointXYZIT` values containing five `float` fields: `x`, `y`, `z`, `intensity`, and receive `timestamp`;
 - identifies complete scans from azimuth wraparound;
 - discards the initial partial scan;
-- invalidates the current scan when the UDP sequence has a gap;
+- ignores duplicate and out-of-order packets, and invalidates the current scan when forward sequence numbers show missing packets;
 - reports packet, parse-error, sequence-gap, complete-frame, and dropped-scan counters.
 
-Timestamp is not stored per point in the first iOS release because all points in a packet share receive-time metadata and rendering does not use it. This reduces each rendered point to 16 bytes.
+Each rendered point occupies 20 bytes. Timestamps are stored per point so the viewer can map packet arrival time through the same active-field and color-map controls as the desktop viewer.
 
 ### UDPReceiver
 
@@ -73,7 +74,9 @@ Neither side waits for the other. This keeps UDP reception independent of Metal 
 
 ### MetalPointCloudView
 
-The renderer uses `MTKView`, an `MTLBuffer` containing packed XYZI vertices, and a point-list draw call. It renders every valid point in the latest complete frame with a black background and a single high-contrast point color.
+The renderer uses `MTKView`, an immutable-per-generation `MTLBuffer` containing packed XYZIT vertices, and a point-list draw call. It renders every valid point in the latest complete frame on a black background. Each new point-cloud generation receives a new buffer, so the CPU never overwrites data referenced by an in-flight GPU command.
+
+The settings sheet controls point size, active field, color map, histogram, and mapping range. Point selection and point filtering are intentionally absent.
 
 The initial camera is fixed and is not automatically reset when new frames arrive. Gestures support orbit and pinch zoom. Camera state remains stable for the lifetime of the viewer.
 

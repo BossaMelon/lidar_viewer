@@ -23,6 +23,8 @@ struct MetalPointCloudView: UIViewRepresentable {
         context.coordinator.renderer?.analysis = analysis
         if let frame {
             context.coordinator.renderer?.update(frame: frame)
+        } else {
+            context.coordinator.renderer?.clear()
         }
     }
 

@@ -56,5 +56,25 @@ final class ViewerViewModelTests: XCTestCase {
         XCTAssertEqual(model.analysis.minimum, 10)
         XCTAssertEqual(model.analysis.maximum, 200)
     }
-}
 
+    func testStopClearsStaleFrameAndActiveState() {
+        let source = TestPointSource()
+        let points = [RenderPoint(x: 1, y: 2, z: 3, intensity: 4, timestamp: 0.1)]
+        source.nextFrame = RenderFrame(
+            vertices: points.withUnsafeBytes { Data(bytes: $0.baseAddress!, count: $0.count) },
+            pointCount: 1,
+            generation: 1
+        )
+        let model = ViewerViewModel(source: source)
+        model.poll()
+        XCTAssertNotNil(model.frame)
+
+        model.stop()
+
+        XCTAssertNil(model.frame)
+        XCTAssertEqual(model.analysis, .empty)
+        XCTAssertEqual(model.receiverState, "Waiting for lidar data")
+        XCTAssertEqual(model.displayedFPS, 0)
+        XCTAssertEqual(model.statistics.receivedPackets, 0)
+    }
+}

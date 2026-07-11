@@ -4,7 +4,7 @@ import simd
 struct CameraState: Equatable {
     var yaw: Float = -.pi / 4
     var pitch: Float = -.pi / 3
-    var distance: Float = 25
+    var distance: Float = 8
 }
 
 private struct CameraUniforms {
@@ -32,7 +32,6 @@ final class PointCloudRenderer: NSObject, MTKViewDelegate {
     private let axisPipeline: MTLRenderPipelineState
     private let depthState: MTLDepthStencilState
     private var pointBuffer: MTLBuffer?
-    private var pointCapacity = 0
     private var pointCount = 0
     private var axisBuffer: MTLBuffer?
     private var projection = matrix_identity_float4x4
@@ -40,6 +39,9 @@ final class PointCloudRenderer: NSObject, MTKViewDelegate {
     var configuration = PointCloudConfiguration()
     var analysis = FrameAnalysis.empty
     private(set) var generation: UInt64 = 0
+    var pointBufferIdentity: ObjectIdentifier? {
+        pointBuffer.map { ObjectIdentifier($0 as AnyObject) }
+    }
 
     init?(view: MTKView) {
         precondition(MemoryLayout<RenderPoint>.stride == 20)
@@ -97,13 +99,20 @@ final class PointCloudRenderer: NSObject, MTKViewDelegate {
         guard frame.generation != generation else { return }
         generation = frame.generation
         pointCount = frame.pointCount
-        ensurePointCapacity(frame.vertices.count)
-        guard let pointBuffer else { return }
-        frame.vertices.withUnsafeBytes { bytes in
-            if let source = bytes.baseAddress, !bytes.isEmpty {
-                pointBuffer.contents().copyMemory(from: source, byteCount: bytes.count)
-            }
+        pointBuffer = frame.vertices.withUnsafeBytes { bytes in
+            guard let source = bytes.baseAddress, !bytes.isEmpty else { return nil }
+            return device.makeBuffer(
+                bytes: source,
+                length: bytes.count,
+                options: .storageModeShared
+            )
         }
+    }
+
+    func clear() {
+        pointBuffer = nil
+        pointCount = 0
+        generation = 0
     }
 
     func orbit(delta: CGSize) {
@@ -154,14 +163,6 @@ final class PointCloudRenderer: NSObject, MTKViewDelegate {
         encoder.endEncoding()
         commandBuffer.present(drawable)
         commandBuffer.commit()
-    }
-
-    private func ensurePointCapacity(_ bytes: Int) {
-        guard bytes > pointCapacity else { return }
-        var capacity = max(4096, pointCapacity)
-        while capacity < bytes { capacity *= 2 }
-        pointBuffer = device.makeBuffer(length: capacity, options: .storageModeShared)
-        pointCapacity = capacity
     }
 
     private func makeAxisBuffer() -> MTLBuffer? {

@@ -5,11 +5,37 @@
 
 namespace hesai {
 
+namespace {
+
+constexpr std::uint32_t kMaximumOutOfOrderDistance = 1024U;
+
+}  // namespace
+
 std::optional<CompletedFrame> FrameAssembler::add(ParsedPacket packet) {
-    if (hasSequence_ && packet.sequence != lastSequence_ + 1U) {
-        ++statistics_.sequenceGaps;
-        if (synchronized_) {
-            currentValid_ = false;
+    if (hasSequence_) {
+        const std::uint32_t sequenceDelta = packet.sequence - lastSequence_;
+        if (sequenceDelta == 0U) {
+            return std::nullopt;
+        }
+        if (sequenceDelta >= 0x80000000U) {
+            const std::uint32_t backwardDistance = lastSequence_ - packet.sequence;
+            if (backwardDistance <= kMaximumOutOfOrderDistance) {
+                return std::nullopt;
+            }
+            if (synchronized_ && !currentPoints_.empty()) {
+                ++statistics_.droppedScans;
+            }
+            currentPoints_.clear();
+            lastAzimuth_ = 0;
+            hasLastAzimuth_ = false;
+            synchronized_ = false;
+            currentValid_ = true;
+            statistics_.currentFrameBlocks = 0;
+        } else if (sequenceDelta > 1U) {
+            statistics_.sequenceGaps += sequenceDelta - 1U;
+            if (synchronized_) {
+                currentValid_ = false;
+            }
         }
     }
     lastSequence_ = packet.sequence;
