@@ -1,6 +1,18 @@
-# Hesai Viewer for iOS
+# Lidar Viewer
 
-Native landscape point-cloud viewer for Hesai P128 / Pandar128E3X lidar data.
+Native real-time point-cloud viewer with Hesai P128 / Pandar128E3X as the first supported lidar.
+
+## Repository Layout
+
+```text
+lidar_viewer/
+├── ios/                 # Native iOS viewer, Xcode project, and tests
+├── mac/
+│   ├── udp_forwarder/   # Live UDP relay from Mac to iPhone
+│   └── pcap_tools/      # PCAP replay utility and tests
+├── captures/            # Local packet captures, ignored by Git
+└── README.md
+```
 
 ## Current Features
 
@@ -11,20 +23,20 @@ Native landscape point-cloud viewer for Hesai P128 / Pandar128E3X lidar data.
 - azimuth-wrap complete-scan assembly without fixed packet counts
 - all valid `x`, `y`, `z`, `intensity`, and frame-relative `timestamp` points
 - full Metal point rendering without intentional downsampling
-- fixed 10 m startup view with persistent one-finger orbit, two-finger pan, and pinch zoom
+- fixed 5 m BEV startup view with persistent one-finger orbit, two-finger pan, and pinch zoom
 - simultaneous two-finger pan and pinch zoom, plus 0.5 m XYZ axes
 - point-size control
 - active-field mapping for `x`, `y`, `z`, `intensity`, and `timestamp`
 - `solid`, `gray`, `jet`, `turbo`, `viridis`, `plasma`, `inferno`, `hot`, `cool`, and `red_blue` color maps
 - histogram and adjustable color range
-- FPS, points, packets, sequence gaps, dropped scans, parse errors, and UI-replaced statistics
+- concise FPS and point-count statistics
 
 Point selection and point filtering are intentionally not included.
 
 ## Generate The Project
 
 ```bash
-cd /Users/yuehao.wang/mb/hesai/hesai_ios_viewer
+cd ~/code/lidar_viewer/ios
 xcodegen generate
 open HesaiViewer.xcodeproj
 ```
@@ -48,7 +60,7 @@ sudo tcpdump -i en11 -nn -s 0 -c 20000 \
 With the iPhone and Mac on the same Wi-Fi LAN, launch HesaiViewer on the phone and replay at the original packet timing:
 
 ```bash
-python3 Tools/replay_pcap.py captures/p128_live.pcap \
+python3 mac/pcap_tools/replay_pcap.py captures/p128_live.pcap \
   --host 192.168.50.183 \
   --port 7505 \
   --bind-ip 192.168.50.50
@@ -59,7 +71,22 @@ python3 Tools/replay_pcap.py captures/p128_live.pcap \
 Replay parser tests:
 
 ```bash
-python3 -m unittest discover -s Tools -p 'test_*.py'
+python3 -m unittest discover -s mac/pcap_tools -p 'test_*.py'
+```
+
+## Live UDP Forwarding
+
+Build the standalone Mac relay:
+
+```bash
+clang++ -std=c++17 -O2 -Wall -Wextra -Wpedantic \
+  mac/udp_forwarder/forward_udp.cpp -o /tmp/hesai-forward-udp
+```
+
+Forward packets received on Mac UDP port `7505` to the iPhone:
+
+```bash
+/tmp/hesai-forward-udp <iphone-ip> 7505 7505
 ```
 
 ## Synthetic Verification
@@ -70,16 +97,16 @@ Host-side core checks:
 
 ```bash
 clang++ -std=c++17 -O2 -Wall -Wextra -Wpedantic \
-  HesaiViewerTests/HostP128CoreTests.cpp \
-  HesaiViewer/Core/P128Parser.cpp HesaiViewer/Core/P128Converter.cpp \
+  ios/HesaiViewerTests/HostP128CoreTests.cpp \
+  ios/HesaiViewer/Core/P128Parser.cpp ios/HesaiViewer/Core/P128Converter.cpp \
   -o /tmp/hesai-host-core-tests && /tmp/hesai-host-core-tests
 ```
 
 Verified on macOS 26.5.2 with Xcode 26.6 and the iOS 26.5 Simulator runtime:
 
 - the complete Simulator app build succeeds;
-- all 25 unit tests pass;
-- all 3 landscape UI tests pass;
+- all 29 unit tests pass;
+- all 7 landscape UI tests pass;
 - the synthetic renderer displays all 200,000 room-scene points at 10 FPS with no UI replacements;
 - Xcode static analysis succeeds;
 - the signed iOS arm64 device build succeeds;
