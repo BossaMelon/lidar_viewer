@@ -59,7 +59,11 @@ struct ViewerSettingsView: View {
                 Section("Rendering") {
                     LabeledContent("Point size") {
                         HStack {
-                            Slider(value: $draft.pointSize, in: 0.1...50, step: 0.1)
+                            Slider(
+                                value: $draft.pointSize,
+                                in: PointCloudConfiguration.pointSizeRange,
+                                step: PointCloudConfiguration.pointSizeStep
+                            )
                                 .frame(width: 220)
                             Text(draft.pointSize.formatted(.number.precision(.fractionLength(1))))
                                 .monospacedDigit()

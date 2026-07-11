@@ -31,6 +31,9 @@ enum PointColorMode: String, CaseIterable, Identifiable {
 }
 
 struct PointCloudConfiguration: Equatable {
+    static let pointSizeRange: ClosedRange<Float> = 0.5...10
+    static let pointSizeStep: Float = 0.5
+
     var pointSize: Float = 2
     var activeField: PointField = .none
     var colorMode: PointColorMode = .solid
