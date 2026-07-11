@@ -1,0 +1,9 @@
+Metadata-Version: 2.4
+Name: hesai-viewer
+Version: 0.1.0
+Summary: Live Hesai P128 point cloud viewer
+Requires-Python: >=3.11
+Requires-Dist: numpy<2.5,>=2.4
+Requires-Dist: PyOpenGL<4,>=3.1
+Requires-Dist: PyQt5<6,>=5.15
+Requires-Dist: pyqtgraph<0.14,>=0.13
