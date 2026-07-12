@@ -22,7 +22,7 @@ POINT_DTYPE = np.dtype(
 
 class BinaryPcdWriterTest(unittest.TestCase):
     def test_writes_packed_binary_pcd_with_all_point_fields(self):
-        from hesai_viewer.pcd_writer import write_binary_pcd
+        from lidar_viewer.pcd_writer import write_binary_pcd
 
         points = np.zeros(2, dtype=POINT_DTYPE)
         points[0] = (1.0, 2.0, 3.0, 42, 123.5, 7, 4.0, 13.25, 14.5)

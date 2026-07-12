@@ -15,10 +15,10 @@
             buildForAnalyzing = "YES">
             <BuildableReference
                BuildableIdentifier = "primary"
-               BlueprintIdentifier = "19D9746609E66F04A69DBFF6"
-               BuildableName = "HesaiViewer.app"
-               BlueprintName = "HesaiViewer"
-               ReferencedContainer = "container:HesaiViewer.xcodeproj">
+               BlueprintIdentifier = "61F36E9352E2F0F8F196549E"
+               BuildableName = "LidarViewer.app"
+               BlueprintName = "LidarViewer"
+               ReferencedContainer = "container:LidarViewer.xcodeproj">
             </BuildableReference>
          </BuildActionEntry>
          <BuildActionEntry
@@ -29,10 +29,10 @@
             buildForAnalyzing = "NO">
             <BuildableReference
                BuildableIdentifier = "primary"
-               BlueprintIdentifier = "623F1033060064D950FAE7E7"
-               BuildableName = "HesaiViewerTests.xctest"
-               BlueprintName = "HesaiViewerTests"
-               ReferencedContainer = "container:HesaiViewer.xcodeproj">
+               BlueprintIdentifier = "2670F1CE7AF3F541FF912F80"
+               BuildableName = "LidarViewerTests.xctest"
+               BlueprintName = "LidarViewerTests"
+               ReferencedContainer = "container:LidarViewer.xcodeproj">
             </BuildableReference>
          </BuildActionEntry>
          <BuildActionEntry
@@ -43,10 +43,10 @@
             buildForAnalyzing = "NO">
             <BuildableReference
                BuildableIdentifier = "primary"
-               BlueprintIdentifier = "BF54E4B45D7A52932283A132"
-               BuildableName = "HesaiViewerUITests.xctest"
-               BlueprintName = "HesaiViewerUITests"
-               ReferencedContainer = "container:HesaiViewer.xcodeproj">
+               BlueprintIdentifier = "36D68259B5E1C5B53713E516"
+               BuildableName = "LidarViewerUITests.xctest"
+               BlueprintName = "LidarViewerUITests"
+               ReferencedContainer = "container:LidarViewer.xcodeproj">
             </BuildableReference>
          </BuildActionEntry>
       </BuildActionEntries>
@@ -60,10 +60,10 @@
       <MacroExpansion>
          <BuildableReference
             BuildableIdentifier = "primary"
-            BlueprintIdentifier = "19D9746609E66F04A69DBFF6"
-            BuildableName = "HesaiViewer.app"
-            BlueprintName = "HesaiViewer"
-            ReferencedContainer = "container:HesaiViewer.xcodeproj">
+            BlueprintIdentifier = "61F36E9352E2F0F8F196549E"
+            BuildableName = "LidarViewer.app"
+            BlueprintName = "LidarViewer"
+            ReferencedContainer = "container:LidarViewer.xcodeproj">
          </BuildableReference>
       </MacroExpansion>
       <Testables>
@@ -72,10 +72,10 @@
             parallelizable = "NO">
             <BuildableReference
                BuildableIdentifier = "primary"
-               BlueprintIdentifier = "623F1033060064D950FAE7E7"
-               BuildableName = "HesaiViewerTests.xctest"
-               BlueprintName = "HesaiViewerTests"
-               ReferencedContainer = "container:HesaiViewer.xcodeproj">
+               BlueprintIdentifier = "2670F1CE7AF3F541FF912F80"
+               BuildableName = "LidarViewerTests.xctest"
+               BlueprintName = "LidarViewerTests"
+               ReferencedContainer = "container:LidarViewer.xcodeproj">
             </BuildableReference>
          </TestableReference>
          <TestableReference
@@ -83,10 +83,10 @@
             parallelizable = "NO">
             <BuildableReference
                BuildableIdentifier = "primary"
-               BlueprintIdentifier = "BF54E4B45D7A52932283A132"
-               BuildableName = "HesaiViewerUITests.xctest"
-               BlueprintName = "HesaiViewerUITests"
-               ReferencedContainer = "container:HesaiViewer.xcodeproj">
+               BlueprintIdentifier = "36D68259B5E1C5B53713E516"
+               BuildableName = "LidarViewerUITests.xctest"
+               BlueprintName = "LidarViewerUITests"
+               ReferencedContainer = "container:LidarViewer.xcodeproj">
             </BuildableReference>
          </TestableReference>
       </Testables>
@@ -107,10 +107,10 @@
          runnableDebuggingMode = "0">
          <BuildableReference
             BuildableIdentifier = "primary"
-            BlueprintIdentifier = "19D9746609E66F04A69DBFF6"
-            BuildableName = "HesaiViewer.app"
-            BlueprintName = "HesaiViewer"
-            ReferencedContainer = "container:HesaiViewer.xcodeproj">
+            BlueprintIdentifier = "61F36E9352E2F0F8F196549E"
+            BuildableName = "LidarViewer.app"
+            BlueprintName = "LidarViewer"
+            ReferencedContainer = "container:LidarViewer.xcodeproj">
          </BuildableReference>
       </BuildableProductRunnable>
    </LaunchAction>
@@ -124,10 +124,10 @@
          runnableDebuggingMode = "0">
          <BuildableReference
             BuildableIdentifier = "primary"
-            BlueprintIdentifier = "19D9746609E66F04A69DBFF6"
-            BuildableName = "HesaiViewer.app"
-            BlueprintName = "HesaiViewer"
-            ReferencedContainer = "container:HesaiViewer.xcodeproj">
+            BlueprintIdentifier = "61F36E9352E2F0F8F196549E"
+            BuildableName = "LidarViewer.app"
+            BlueprintName = "LidarViewer"
+            ReferencedContainer = "container:LidarViewer.xcodeproj">
          </BuildableReference>
       </BuildableProductRunnable>
    </ProfileAction>

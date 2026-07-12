@@ -5,7 +5,7 @@ import pybind11
 setup(
     ext_modules=[
         Extension(
-            "hesai_viewer._p128_native",
+            "lidar_viewer._native",
             [
                 "native/p128_native.cpp",
                 "native/hesai_p128.cpp",

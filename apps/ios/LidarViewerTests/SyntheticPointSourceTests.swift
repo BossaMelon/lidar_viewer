@@ -1,5 +1,5 @@
 import XCTest
-@testable import HesaiViewer
+@testable import LidarViewer
 
 @MainActor
 final class SyntheticPointSourceTests: XCTestCase {

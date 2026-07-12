@@ -1,6 +1,6 @@
 import XCTest
 
-final class HesaiViewerUITests: XCTestCase {
+final class LidarViewerUITests: XCTestCase {
     @MainActor
     func testViewerLaunchesInLandscape() {
         let app = XCUIApplication()

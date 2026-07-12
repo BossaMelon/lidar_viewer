@@ -37,11 +37,11 @@ def make_packet(
 
 class NativePacketParserTest(unittest.TestCase):
     def test_parse_packet_returns_expected_xyzit_contract(self):
-        from hesai_viewer import _p128_native
+        from lidar_viewer import _native
 
         payload = make_packet()
         timestamp = 123.456
-        actual = _p128_native.parse_packet(payload, timestamp)
+        actual = _native.parse_packet(payload, timestamp)
 
         self.assertEqual(
             actual.dtype.names,
@@ -70,7 +70,7 @@ class NativePacketParserTest(unittest.TestCase):
         self.assertAlmostEqual(float(actual["elevation"][0]), 14.436, places=3)
 
     def test_discards_protocol_status_distance_codes_below_75(self):
-        from hesai_viewer import _p128_native
+        from lidar_viewer import _native
 
         payload = bytearray(make_packet())
         invalid_codes = (0, 1, 2, 3, 74)
@@ -83,7 +83,7 @@ class NativePacketParserTest(unittest.TestCase):
             minimum_valid_offset = channels_start + len(invalid_codes) * 3
             payload[minimum_valid_offset : minimum_valid_offset + 2] = (75).to_bytes(2, "little")
 
-        actual = _p128_native.parse_packet(bytes(payload), 1.0)
+        actual = _native.parse_packet(bytes(payload), 1.0)
         distances = np.sqrt(actual["x"] ** 2 + actual["y"] ** 2 + actual["z"] ** 2)
 
         self.assertEqual(len(actual), 2 * (128 - len(invalid_codes) - 1))
@@ -91,10 +91,10 @@ class NativePacketParserTest(unittest.TestCase):
         self.assertTrue(np.any(np.isclose(distances, 0.3, atol=1e-6)))
 
     def test_applies_existing_converter_firing_time_compensation_from_packet_tail(self):
-        from hesai_viewer import _p128_native
+        from lidar_viewer import _native
 
-        uncompensated = _p128_native.parse_packet(make_packet(motor_speed=0), 1.0)
-        compensated = _p128_native.parse_packet(make_packet(motor_speed=600), 1.0)
+        uncompensated = _native.parse_packet(make_packet(motor_speed=0), 1.0)
+        compensated = _native.parse_packet(make_packet(motor_speed=600), 1.0)
 
         xy_change = np.maximum(
             np.abs(compensated["x"] - uncompensated["x"]),
@@ -103,12 +103,12 @@ class NativePacketParserTest(unittest.TestCase):
         self.assertGreater(float(np.max(xy_change)), 1e-7)
 
     def test_applies_per_block_azimuth_state_from_packet_tail(self):
-        from hesai_viewer import _p128_native
+        from lidar_viewer import _native
 
-        state_zero = _p128_native.parse_packet(
+        state_zero = _native.parse_packet(
             make_packet(motor_speed=600, azimuth_state_high=0x00), 1.0
         )
-        block_one_state_one = _p128_native.parse_packet(
+        block_one_state_one = _native.parse_packet(
             make_packet(motor_speed=600, azimuth_state_high=0x40), 1.0
         )
 
@@ -118,23 +118,23 @@ class NativePacketParserTest(unittest.TestCase):
         )
 
     def test_rejects_truncated_tail_and_wrong_protocol_version(self):
-        from hesai_viewer import _p128_native
+        from lidar_viewer import _native
 
         with self.assertRaises(ValueError):
-            _p128_native.parse_packet(make_packet()[:-1], 1.0)
+            _native.parse_packet(make_packet()[:-1], 1.0)
         wrong_version = bytearray(make_packet())
         wrong_version[3] = 3
         with self.assertRaises(ValueError):
-            _p128_native.parse_packet(bytes(wrong_version), 1.0)
+            _native.parse_packet(bytes(wrong_version), 1.0)
 
     def test_synthetic_parser_sustains_more_than_10000_packets_per_second(self):
-        from hesai_viewer import _p128_native
+        from lidar_viewer import _native
 
         payload = make_packet(motor_speed=600)
         packet_count = 10000
         start = time.perf_counter()
         for _ in range(packet_count):
-            _p128_native.parse_packet(payload, 1.0)
+            _native.parse_packet(payload, 1.0)
         rate = packet_count / (time.perf_counter() - start)
 
         self.assertGreater(rate, 10000.0)
@@ -142,9 +142,9 @@ class NativePacketParserTest(unittest.TestCase):
 
 class NativeFrameAssemblerTest(unittest.TestCase):
     def test_discards_initial_partial_scan_and_emits_every_point_in_complete_scan(self):
-        from hesai_viewer import _p128_native
+        from lidar_viewer import _native
 
-        assembler = _p128_native.FrameAssembler()
+        assembler = _native.FrameAssembler()
 
         self.assertIsNone(assembler.add_packet(make_packet((25000, 26000)), 1.0))
         self.assertIsNone(assembler.add_packet(make_packet((27000, 8300)), 2.0))
@@ -163,10 +163,10 @@ class NativeFrameAssemblerTest(unittest.TestCase):
 
 class NativeReceiverTest(unittest.TestCase):
     def test_receives_udp_and_publishes_complete_frame_once(self):
-        from hesai_viewer import _p128_native
+        from lidar_viewer import _native
 
         port = _free_udp_port()
-        receiver = _p128_native.Receiver(port)
+        receiver = _native.Receiver(port)
         sender = socket.socket(socket.AF_INET, socket.SOCK_DGRAM)
         receiver.start()
         try:
@@ -197,10 +197,10 @@ class NativeReceiverTest(unittest.TestCase):
             sender.close()
 
     def test_sequence_gap_discards_incomplete_scan(self):
-        from hesai_viewer import _p128_native
+        from lidar_viewer import _native
 
         port = _free_udp_port()
-        receiver = _p128_native.Receiver(port)
+        receiver = _native.Receiver(port)
         sender = socket.socket(socket.AF_INET, socket.SOCK_DGRAM)
         receiver.start()
         try:
@@ -227,10 +227,10 @@ class NativeReceiverTest(unittest.TestCase):
             sender.close()
 
     def test_restart_discards_previous_session_partial_frame(self):
-        from hesai_viewer import _p128_native
+        from lidar_viewer import _native
 
         port = _free_udp_port()
-        receiver = _p128_native.Receiver(port)
+        receiver = _native.Receiver(port)
         sender = socket.socket(socket.AF_INET, socket.SOCK_DGRAM)
         try:
             receiver.start()
@@ -253,7 +253,7 @@ class NativeReceiverTest(unittest.TestCase):
 
 class NativeSourceTest(unittest.TestCase):
     def test_wraps_native_frame_as_point_cloud_without_changing_points(self):
-        from hesai_viewer.native_udp import P128NativeSource
+        from lidar_viewer.native_udp import P128NativeSource
 
         port = _free_udp_port()
         source = P128NativeSource(port)

@@ -1,0 +1,674 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 77;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		01EF8AE3B9921E49567EA78C /* LidarViewerApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3C02DC0805F71DE3A1D345C8 /* LidarViewerApp.swift */; };
+		142022B78BC6D006C2BD11BF /* CameraTranslationTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = E6B6CFF1B32207310153D37F /* CameraTranslationTests.swift */; };
+		1A23C967801C1F69BE889076 /* ProjectSmokeTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6DCED974FB1B3814FFA42E2A /* ProjectSmokeTests.swift */; };
+		2EB1F9A63BEF6506FD79473E /* PointCloudRendererTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = FFF6A165238A23236A2715AE /* PointCloudRendererTests.swift */; };
+		36AF680A0020492075D9C1B1 /* SyntheticPointSource.swift in Sources */ = {isa = PBXBuildFile; fileRef = D64548272720C0D05625A672 /* SyntheticPointSource.swift */; };
+		5102936C66871E4A74ABFC51 /* ViewerModels.swift in Sources */ = {isa = PBXBuildFile; fileRef = CBC8DC786F8783A450B9260D /* ViewerModels.swift */; };
+		59F9A5E5F0C52A51E83B261F /* P128ParserTests.mm in Sources */ = {isa = PBXBuildFile; fileRef = 1A25B5A8A774C5ADA3D772EC /* P128ParserTests.mm */; };
+		6396EB0ABD61143E51932727 /* P128Converter.cpp in Sources */ = {isa = PBXBuildFile; fileRef = 3EBC7EFC7A31E23C2441460C /* P128Converter.cpp */; };
+		6D4BD44931CE3D3666BFAAE3 /* ViewerSettingsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2BA3B8EA7D7D78512AA0A7BF /* ViewerSettingsView.swift */; };
+		70C0DE923F088056644A541C /* ViewerViewModelTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 37F290FF8DC6ACDBEC4C69D1 /* ViewerViewModelTests.swift */; };
+		7792F29D2CCC23DC9C7396DD /* SettingsPreviewSessionTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 965C7D50039E8493C87EC90C /* SettingsPreviewSessionTests.swift */; };
+		91AE7E307F71CF2A881AD677 /* PointCloudConfiguration.swift in Sources */ = {isa = PBXBuildFile; fileRef = D08EE740AF4E1A4DBA2EE780 /* PointCloudConfiguration.swift */; };
+		995F8343FBC4AE4117C6A0E1 /* FrameAssemblerTests.mm in Sources */ = {isa = PBXBuildFile; fileRef = 2CB350BA97693303118C0A02 /* FrameAssemblerTests.mm */; };
+		A613560FC510F678933ADDB4 /* PointCloudRenderer.swift in Sources */ = {isa = PBXBuildFile; fileRef = D23783F35425100E7A986B9E /* PointCloudRenderer.swift */; };
+		B12083ABF812557B5F72D994 /* ColorLegendView.swift in Sources */ = {isa = PBXBuildFile; fileRef = FE9D37192A42BBCAB1BA3EE8 /* ColorLegendView.swift */; };
+		B14554A3FB9EA67234DE6616 /* PointCloudShaders.metal in Sources */ = {isa = PBXBuildFile; fileRef = CD3DDB1A72A3875BAA4CA3D9 /* PointCloudShaders.metal */; };
+		B1CC5A15C089BFACF52BFA71 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = D53B757D11CF9B3F6499264F /* Assets.xcassets */; };
+		B9ED751043ED9925A2F8B2C2 /* P128Bridge.mm in Sources */ = {isa = PBXBuildFile; fileRef = 14698EE240C5BE6D2449EF86 /* P128Bridge.mm */; };
+		BFA2B0057083254415D4AF31 /* UdpReceiver.cpp in Sources */ = {isa = PBXBuildFile; fileRef = 77575EEF9DE78C843219DA16 /* UdpReceiver.cpp */; };
+		C76E5834C0445F57DECCB648 /* P128Parser.cpp in Sources */ = {isa = PBXBuildFile; fileRef = CAA42C02ADF774B657B7C003 /* P128Parser.cpp */; };
+		C7ED038EC6F488960413E4F3 /* MetalKit.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 15B4FF3A2AA413F27FEAB704 /* MetalKit.framework */; };
+		D0A603AF41061DABDEC905D1 /* FrameAssembler.cpp in Sources */ = {isa = PBXBuildFile; fileRef = F8701407735D79C15752199E /* FrameAssembler.cpp */; };
+		DAA8C03DEAB8EFAC20CDC47F /* ViewerViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = BADB85B0843E28800C8CAC59 /* ViewerViewModel.swift */; };
+		DAE20835FF07B0E45A3BF82D /* MetalPointCloudView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 632B96784D6DD61042E11206 /* MetalPointCloudView.swift */; };
+		E441515ED413EA21EB4DF712 /* SyntheticPointSourceTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 75FD675A9EC0282ED0FC628F /* SyntheticPointSourceTests.swift */; };
+		F0B5FEA94C3EFB4661BEB1DF /* MetalPointCloudViewTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7B57EFAC5EFB66A8FBAA7F10 /* MetalPointCloudViewTests.swift */; };
+		F5C74D574BA05435CFB9D9DB /* PointCloudFrame.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9432CF5DCDC789F097ECE4E2 /* PointCloudFrame.swift */; };
+		FA7309E314D0894D6CEBB66F /* ViewerView.swift in Sources */ = {isa = PBXBuildFile; fileRef = C2326C8E9BB135E086EC102C /* ViewerView.swift */; };
+		FDB3C45199942625EDBDC939 /* LidarViewerUITests.swift in Sources */ = {isa = PBXBuildFile; fileRef = E6F420C090017A663B34285A /* LidarViewerUITests.swift */; };
+		FF8F5FFB14EB77BF6BA0A5E0 /* Metal.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 23BDC0D5AF1CFAF5E7FB2357 /* Metal.framework */; };
+/* End PBXBuildFile section */
+
+/* Begin PBXContainerItemProxy section */
+		BC39CA04051B397FCC87B5CC /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 60BE00A96910E139B0C9DC57 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = 61F36E9352E2F0F8F196549E;
+			remoteInfo = LidarViewer;
+		};
+		FAA23913D4927FF6AD9242F6 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 60BE00A96910E139B0C9DC57 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = 61F36E9352E2F0F8F196549E;
+			remoteInfo = LidarViewer;
+		};
+/* End PBXContainerItemProxy section */
+
+/* Begin PBXFileReference section */
+		14698EE240C5BE6D2449EF86 /* P128Bridge.mm */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.objcpp; path = P128Bridge.mm; sourceTree = "<group>"; };
+		15B4FF3A2AA413F27FEAB704 /* MetalKit.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = MetalKit.framework; path = System/Library/Frameworks/MetalKit.framework; sourceTree = SDKROOT; };
+		1A25B5A8A774C5ADA3D772EC /* P128ParserTests.mm */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.objcpp; path = P128ParserTests.mm; sourceTree = "<group>"; };
+		23BDC0D5AF1CFAF5E7FB2357 /* Metal.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = Metal.framework; path = System/Library/Frameworks/Metal.framework; sourceTree = SDKROOT; };
+		2BA3B8EA7D7D78512AA0A7BF /* ViewerSettingsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ViewerSettingsView.swift; sourceTree = "<group>"; };
+		2CB350BA97693303118C0A02 /* FrameAssemblerTests.mm */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.objcpp; path = FrameAssemblerTests.mm; sourceTree = "<group>"; };
+		2F379A5F48A6203C92E9BE0E /* LidarViewer.app */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.application; path = LidarViewer.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		36604FE131809D853202CDFF /* FrameAssembler.hpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.h; path = FrameAssembler.hpp; sourceTree = "<group>"; };
+		37F290FF8DC6ACDBEC4C69D1 /* ViewerViewModelTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ViewerViewModelTests.swift; sourceTree = "<group>"; };
+		3C02DC0805F71DE3A1D345C8 /* LidarViewerApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LidarViewerApp.swift; sourceTree = "<group>"; };
+		3EBC7EFC7A31E23C2441460C /* P128Converter.cpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; path = P128Converter.cpp; sourceTree = "<group>"; };
+		3FA616BC81B12E8C4812AC8C /* P128Parser.hpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.h; path = P128Parser.hpp; sourceTree = "<group>"; };
+		632B96784D6DD61042E11206 /* MetalPointCloudView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MetalPointCloudView.swift; sourceTree = "<group>"; };
+		64F2A50366BF6E93835396E7 /* LidarViewerTests.xctest */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.cfbundle; path = LidarViewerTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+		6B999FEAD33B281C32072062 /* LidarViewerUITests.xctest */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.cfbundle; path = LidarViewerUITests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+		6DCED974FB1B3814FFA42E2A /* ProjectSmokeTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ProjectSmokeTests.swift; sourceTree = "<group>"; };
+		75FD675A9EC0282ED0FC628F /* SyntheticPointSourceTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SyntheticPointSourceTests.swift; sourceTree = "<group>"; };
+		77575EEF9DE78C843219DA16 /* UdpReceiver.cpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; path = UdpReceiver.cpp; sourceTree = "<group>"; };
+		7B57EFAC5EFB66A8FBAA7F10 /* MetalPointCloudViewTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MetalPointCloudViewTests.swift; sourceTree = "<group>"; };
+		9432CF5DCDC789F097ECE4E2 /* PointCloudFrame.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PointCloudFrame.swift; sourceTree = "<group>"; };
+		965C7D50039E8493C87EC90C /* SettingsPreviewSessionTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SettingsPreviewSessionTests.swift; sourceTree = "<group>"; };
+		A70C928DDC637672DBC5B1AE /* P128PacketFixture.hpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.h; path = P128PacketFixture.hpp; sourceTree = "<group>"; };
+		BADB85B0843E28800C8CAC59 /* ViewerViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ViewerViewModel.swift; sourceTree = "<group>"; };
+		BCC669BF91917EFC6FCD1A9D /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist; path = Info.plist; sourceTree = "<group>"; };
+		C2326C8E9BB135E086EC102C /* ViewerView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ViewerView.swift; sourceTree = "<group>"; };
+		CAA42C02ADF774B657B7C003 /* P128Parser.cpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; path = P128Parser.cpp; sourceTree = "<group>"; };
+		CB83F1535E41E4C2625A525F /* P128Converter.hpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.h; path = P128Converter.hpp; sourceTree = "<group>"; };
+		CBC8DC786F8783A450B9260D /* ViewerModels.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ViewerModels.swift; sourceTree = "<group>"; };
+		CD3DDB1A72A3875BAA4CA3D9 /* PointCloudShaders.metal */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.metal; path = PointCloudShaders.metal; sourceTree = "<group>"; };
+		D08EE740AF4E1A4DBA2EE780 /* PointCloudConfiguration.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PointCloudConfiguration.swift; sourceTree = "<group>"; };
+		D23783F35425100E7A986B9E /* PointCloudRenderer.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PointCloudRenderer.swift; sourceTree = "<group>"; };
+		D53B757D11CF9B3F6499264F /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
+		D64548272720C0D05625A672 /* SyntheticPointSource.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SyntheticPointSource.swift; sourceTree = "<group>"; };
+		DA8BDCA3A2DB421D74B33020 /* UdpReceiver.hpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.h; path = UdpReceiver.hpp; sourceTree = "<group>"; };
+		DA9E677152C6A9BEDD6D771A /* LidarViewer-Bridging-Header.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = "LidarViewer-Bridging-Header.h"; sourceTree = "<group>"; };
+		E6B6CFF1B32207310153D37F /* CameraTranslationTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CameraTranslationTests.swift; sourceTree = "<group>"; };
+		E6F420C090017A663B34285A /* LidarViewerUITests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LidarViewerUITests.swift; sourceTree = "<group>"; };
+		EA7037E6876CB20A1CD85A7A /* P128Types.hpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.h; path = P128Types.hpp; sourceTree = "<group>"; };
+		EDC08BF61D1BC11DF3F5A849 /* P128Bridge.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = P128Bridge.h; sourceTree = "<group>"; };
+		F8701407735D79C15752199E /* FrameAssembler.cpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; path = FrameAssembler.cpp; sourceTree = "<group>"; };
+		FE9D37192A42BBCAB1BA3EE8 /* ColorLegendView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ColorLegendView.swift; sourceTree = "<group>"; };
+		FFF6A165238A23236A2715AE /* PointCloudRendererTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PointCloudRendererTests.swift; sourceTree = "<group>"; };
+/* End PBXFileReference section */
+
+/* Begin PBXFrameworksBuildPhase section */
+		8B2CF045FC34A6C49E807C0B /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				FF8F5FFB14EB77BF6BA0A5E0 /* Metal.framework in Frameworks */,
+				C7ED038EC6F488960413E4F3 /* MetalKit.framework in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXFrameworksBuildPhase section */
+
+/* Begin PBXGroup section */
+		0CE6552EBCD79E7AD8549C59 /* Metal */ = {
+			isa = PBXGroup;
+			children = (
+				632B96784D6DD61042E11206 /* MetalPointCloudView.swift */,
+				D23783F35425100E7A986B9E /* PointCloudRenderer.swift */,
+				CD3DDB1A72A3875BAA4CA3D9 /* PointCloudShaders.metal */,
+			);
+			path = Metal;
+			sourceTree = "<group>";
+		};
+		28CD6C6A15639E1E6A6ACEC6 = {
+			isa = PBXGroup;
+			children = (
+				851CD3BC217886F6D56683E7 /* LidarViewer */,
+				CEE3CD26E4A875D492BC6C1C /* LidarViewerTests */,
+				C4D26176BD38C13C3554D471 /* LidarViewerUITests */,
+				EC832EBB3820FA1ED00D3AA3 /* Frameworks */,
+				ACFA0FF64C880EA2BE211A00 /* Products */,
+			);
+			sourceTree = "<group>";
+		};
+		2D824417C6A34B0F0E816259 /* Bridge */ = {
+			isa = PBXGroup;
+			children = (
+				EDC08BF61D1BC11DF3F5A849 /* P128Bridge.h */,
+				14698EE240C5BE6D2449EF86 /* P128Bridge.mm */,
+			);
+			path = Bridge;
+			sourceTree = "<group>";
+		};
+		385BEB85914523DAE909D24A /* Core */ = {
+			isa = PBXGroup;
+			children = (
+				F8701407735D79C15752199E /* FrameAssembler.cpp */,
+				36604FE131809D853202CDFF /* FrameAssembler.hpp */,
+				3EBC7EFC7A31E23C2441460C /* P128Converter.cpp */,
+				CB83F1535E41E4C2625A525F /* P128Converter.hpp */,
+				CAA42C02ADF774B657B7C003 /* P128Parser.cpp */,
+				3FA616BC81B12E8C4812AC8C /* P128Parser.hpp */,
+				EA7037E6876CB20A1CD85A7A /* P128Types.hpp */,
+				77575EEF9DE78C843219DA16 /* UdpReceiver.cpp */,
+				DA8BDCA3A2DB421D74B33020 /* UdpReceiver.hpp */,
+			);
+			path = Core;
+			sourceTree = "<group>";
+		};
+		851CD3BC217886F6D56683E7 /* LidarViewer */ = {
+			isa = PBXGroup;
+			children = (
+				D53B757D11CF9B3F6499264F /* Assets.xcassets */,
+				FE9D37192A42BBCAB1BA3EE8 /* ColorLegendView.swift */,
+				BCC669BF91917EFC6FCD1A9D /* Info.plist */,
+				DA9E677152C6A9BEDD6D771A /* LidarViewer-Bridging-Header.h */,
+				3C02DC0805F71DE3A1D345C8 /* LidarViewerApp.swift */,
+				D08EE740AF4E1A4DBA2EE780 /* PointCloudConfiguration.swift */,
+				9432CF5DCDC789F097ECE4E2 /* PointCloudFrame.swift */,
+				D64548272720C0D05625A672 /* SyntheticPointSource.swift */,
+				CBC8DC786F8783A450B9260D /* ViewerModels.swift */,
+				2BA3B8EA7D7D78512AA0A7BF /* ViewerSettingsView.swift */,
+				C2326C8E9BB135E086EC102C /* ViewerView.swift */,
+				BADB85B0843E28800C8CAC59 /* ViewerViewModel.swift */,
+				2D824417C6A34B0F0E816259 /* Bridge */,
+				385BEB85914523DAE909D24A /* Core */,
+				0CE6552EBCD79E7AD8549C59 /* Metal */,
+			);
+			path = LidarViewer;
+			sourceTree = "<group>";
+		};
+		ACFA0FF64C880EA2BE211A00 /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				2F379A5F48A6203C92E9BE0E /* LidarViewer.app */,
+				64F2A50366BF6E93835396E7 /* LidarViewerTests.xctest */,
+				6B999FEAD33B281C32072062 /* LidarViewerUITests.xctest */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+		C4D26176BD38C13C3554D471 /* LidarViewerUITests */ = {
+			isa = PBXGroup;
+			children = (
+				E6F420C090017A663B34285A /* LidarViewerUITests.swift */,
+			);
+			path = LidarViewerUITests;
+			sourceTree = "<group>";
+		};
+		CEE3CD26E4A875D492BC6C1C /* LidarViewerTests */ = {
+			isa = PBXGroup;
+			children = (
+				E6B6CFF1B32207310153D37F /* CameraTranslationTests.swift */,
+				2CB350BA97693303118C0A02 /* FrameAssemblerTests.mm */,
+				7B57EFAC5EFB66A8FBAA7F10 /* MetalPointCloudViewTests.swift */,
+				A70C928DDC637672DBC5B1AE /* P128PacketFixture.hpp */,
+				1A25B5A8A774C5ADA3D772EC /* P128ParserTests.mm */,
+				FFF6A165238A23236A2715AE /* PointCloudRendererTests.swift */,
+				6DCED974FB1B3814FFA42E2A /* ProjectSmokeTests.swift */,
+				965C7D50039E8493C87EC90C /* SettingsPreviewSessionTests.swift */,
+				75FD675A9EC0282ED0FC628F /* SyntheticPointSourceTests.swift */,
+				37F290FF8DC6ACDBEC4C69D1 /* ViewerViewModelTests.swift */,
+			);
+			path = LidarViewerTests;
+			sourceTree = "<group>";
+		};
+		EC832EBB3820FA1ED00D3AA3 /* Frameworks */ = {
+			isa = PBXGroup;
+			children = (
+				23BDC0D5AF1CFAF5E7FB2357 /* Metal.framework */,
+				15B4FF3A2AA413F27FEAB704 /* MetalKit.framework */,
+			);
+			name = Frameworks;
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		2670F1CE7AF3F541FF912F80 /* LidarViewerTests */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = C225D2FF734AF96A5BBAD2A9 /* Build configuration list for PBXNativeTarget "LidarViewerTests" */;
+			buildPhases = (
+				98E5931D1DFF7A3CC895EC12 /* Sources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				0FC437A587BDFB3CE380E5EB /* PBXTargetDependency */,
+			);
+			name = LidarViewerTests;
+			packageProductDependencies = (
+			);
+			productName = LidarViewerTests;
+			productReference = 64F2A50366BF6E93835396E7 /* LidarViewerTests.xctest */;
+			productType = "com.apple.product-type.bundle.unit-test";
+		};
+		36D68259B5E1C5B53713E516 /* LidarViewerUITests */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 0EDCF0504587387C8BEA6C77 /* Build configuration list for PBXNativeTarget "LidarViewerUITests" */;
+			buildPhases = (
+				C8E90EBC543D8C8D8CAC74E4 /* Sources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				0028B97DA5CBC459CBA218DC /* PBXTargetDependency */,
+			);
+			name = LidarViewerUITests;
+			packageProductDependencies = (
+			);
+			productName = LidarViewerUITests;
+			productReference = 6B999FEAD33B281C32072062 /* LidarViewerUITests.xctest */;
+			productType = "com.apple.product-type.bundle.ui-testing";
+		};
+		61F36E9352E2F0F8F196549E /* LidarViewer */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 6A5F60F112C19E512DC51937 /* Build configuration list for PBXNativeTarget "LidarViewer" */;
+			buildPhases = (
+				5D9288B68B45091B9C8B5B76 /* Sources */,
+				3B7AFB04AE1719ECEE196860 /* Resources */,
+				8B2CF045FC34A6C49E807C0B /* Frameworks */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = LidarViewer;
+			packageProductDependencies = (
+			);
+			productName = LidarViewer;
+			productReference = 2F379A5F48A6203C92E9BE0E /* LidarViewer.app */;
+			productType = "com.apple.product-type.application";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		60BE00A96910E139B0C9DC57 /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				BuildIndependentTargetsInParallel = YES;
+				LastUpgradeCheck = 1430;
+				TargetAttributes = {
+					2670F1CE7AF3F541FF912F80 = {
+						DevelopmentTeam = 7535N9FXDN;
+					};
+					36D68259B5E1C5B53713E516 = {
+						DevelopmentTeam = 7535N9FXDN;
+						TestTargetID = 61F36E9352E2F0F8F196549E;
+					};
+					61F36E9352E2F0F8F196549E = {
+						DevelopmentTeam = 7535N9FXDN;
+					};
+				};
+			};
+			buildConfigurationList = 2DA01539ECE2FE1FDC0CA557 /* Build configuration list for PBXProject "LidarViewer" */;
+			developmentRegion = en;
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				Base,
+				en,
+			);
+			mainGroup = 28CD6C6A15639E1E6A6ACEC6;
+			minimizedProjectReferenceProxies = 1;
+			preferredProjectObjectVersion = 77;
+			productRefGroup = ACFA0FF64C880EA2BE211A00 /* Products */;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				61F36E9352E2F0F8F196549E /* LidarViewer */,
+				2670F1CE7AF3F541FF912F80 /* LidarViewerTests */,
+				36D68259B5E1C5B53713E516 /* LidarViewerUITests */,
+			);
+		};
+/* End PBXProject section */
+
+/* Begin PBXResourcesBuildPhase section */
+		3B7AFB04AE1719ECEE196860 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				B1CC5A15C089BFACF52BFA71 /* Assets.xcassets in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXResourcesBuildPhase section */
+
+/* Begin PBXSourcesBuildPhase section */
+		5D9288B68B45091B9C8B5B76 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				B12083ABF812557B5F72D994 /* ColorLegendView.swift in Sources */,
+				D0A603AF41061DABDEC905D1 /* FrameAssembler.cpp in Sources */,
+				01EF8AE3B9921E49567EA78C /* LidarViewerApp.swift in Sources */,
+				DAE20835FF07B0E45A3BF82D /* MetalPointCloudView.swift in Sources */,
+				B9ED751043ED9925A2F8B2C2 /* P128Bridge.mm in Sources */,
+				6396EB0ABD61143E51932727 /* P128Converter.cpp in Sources */,
+				C76E5834C0445F57DECCB648 /* P128Parser.cpp in Sources */,
+				91AE7E307F71CF2A881AD677 /* PointCloudConfiguration.swift in Sources */,
+				F5C74D574BA05435CFB9D9DB /* PointCloudFrame.swift in Sources */,
+				A613560FC510F678933ADDB4 /* PointCloudRenderer.swift in Sources */,
+				B14554A3FB9EA67234DE6616 /* PointCloudShaders.metal in Sources */,
+				36AF680A0020492075D9C1B1 /* SyntheticPointSource.swift in Sources */,
+				BFA2B0057083254415D4AF31 /* UdpReceiver.cpp in Sources */,
+				5102936C66871E4A74ABFC51 /* ViewerModels.swift in Sources */,
+				6D4BD44931CE3D3666BFAAE3 /* ViewerSettingsView.swift in Sources */,
+				FA7309E314D0894D6CEBB66F /* ViewerView.swift in Sources */,
+				DAA8C03DEAB8EFAC20CDC47F /* ViewerViewModel.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		98E5931D1DFF7A3CC895EC12 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				142022B78BC6D006C2BD11BF /* CameraTranslationTests.swift in Sources */,
+				995F8343FBC4AE4117C6A0E1 /* FrameAssemblerTests.mm in Sources */,
+				F0B5FEA94C3EFB4661BEB1DF /* MetalPointCloudViewTests.swift in Sources */,
+				59F9A5E5F0C52A51E83B261F /* P128ParserTests.mm in Sources */,
+				2EB1F9A63BEF6506FD79473E /* PointCloudRendererTests.swift in Sources */,
+				1A23C967801C1F69BE889076 /* ProjectSmokeTests.swift in Sources */,
+				7792F29D2CCC23DC9C7396DD /* SettingsPreviewSessionTests.swift in Sources */,
+				E441515ED413EA21EB4DF712 /* SyntheticPointSourceTests.swift in Sources */,
+				70C0DE923F088056644A541C /* ViewerViewModelTests.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		C8E90EBC543D8C8D8CAC74E4 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				FDB3C45199942625EDBDC939 /* LidarViewerUITests.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin PBXTargetDependency section */
+		0028B97DA5CBC459CBA218DC /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = 61F36E9352E2F0F8F196549E /* LidarViewer */;
+			targetProxy = FAA23913D4927FF6AD9242F6 /* PBXContainerItemProxy */;
+		};
+		0FC437A587BDFB3CE380E5EB /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = 61F36E9352E2F0F8F196549E /* LidarViewer */;
+			targetProxy = BC39CA04051B397FCC87B5CC /* PBXContainerItemProxy */;
+		};
+/* End PBXTargetDependency section */
+
+/* Begin XCBuildConfiguration section */
+		5E4CC3D9A3D82C28544E7710 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				GENERATE_INFOPLIST_FILE = YES;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@loader_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.yuehao.lidarviewer.uitests;
+				SDKROOT = iphoneos;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				TEST_TARGET_NAME = LidarViewer;
+			};
+			name = Release;
+		};
+		6A66D7D4E45851E525C4A197 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				GENERATE_INFOPLIST_FILE = YES;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@loader_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.yuehao.lidarviewer.tests;
+				SDKROOT = iphoneos;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/LidarViewer.app/LidarViewer";
+			};
+			name = Release;
+		};
+		6CFF217A74C29A8E4A0C5287 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				GENERATE_INFOPLIST_FILE = YES;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@loader_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.yuehao.lidarviewer.tests;
+				SDKROOT = iphoneos;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/LidarViewer.app/LidarViewer";
+			};
+			name = Debug;
+		};
+		6D8FD3F15A355B3C9B8F6E9D /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "c++17";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				DEVELOPMENT_TEAM = 7535N9FXDN;
+				ENABLE_NS_ASSERTIONS = NO;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				MTL_ENABLE_DEBUG_INFO = NO;
+				MTL_FAST_MATH = YES;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = iphoneos;
+				SWIFT_COMPILATION_MODE = wholemodule;
+				SWIFT_OPTIMIZATION_LEVEL = "-O";
+				SWIFT_VERSION = 6.0;
+				TARGETED_DEVICE_FAMILY = 1;
+			};
+			name = Release;
+		};
+		727FAAE744C9508FE173C763 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_IDENTITY = "iPhone Developer";
+				GENERATE_INFOPLIST_FILE = NO;
+				INFOPLIST_FILE = LidarViewer/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.yuehao.lidarviewer;
+				SDKROOT = iphoneos;
+				SWIFT_OBJC_BRIDGING_HEADER = "LidarViewer/LidarViewer-Bridging-Header.h";
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Release;
+		};
+		AFF34E8BBACAA5DBEF5BEC89 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				GENERATE_INFOPLIST_FILE = YES;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@loader_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.yuehao.lidarviewer.uitests;
+				SDKROOT = iphoneos;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				TEST_TARGET_NAME = LidarViewer;
+			};
+			name = Debug;
+		};
+		D2F99097E1DA3D45EF4E0E3C /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "c++17";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = dwarf;
+				DEVELOPMENT_TEAM = 7535N9FXDN;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_TESTABILITY = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_DYNAMIC_NO_PIC = NO;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_OPTIMIZATION_LEVEL = 0;
+				GCC_PREPROCESSOR_DEFINITIONS = (
+					"$(inherited)",
+					"DEBUG=1",
+				);
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
+				MTL_FAST_MATH = YES;
+				ONLY_ACTIVE_ARCH = YES;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = iphoneos;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = DEBUG;
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+				SWIFT_VERSION = 6.0;
+				TARGETED_DEVICE_FAMILY = 1;
+			};
+			name = Debug;
+		};
+		E294FE938A8AD9D0D7A514DC /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_IDENTITY = "iPhone Developer";
+				GENERATE_INFOPLIST_FILE = NO;
+				INFOPLIST_FILE = LidarViewer/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.yuehao.lidarviewer;
+				SDKROOT = iphoneos;
+				SWIFT_OBJC_BRIDGING_HEADER = "LidarViewer/LidarViewer-Bridging-Header.h";
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Debug;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		0EDCF0504587387C8BEA6C77 /* Build configuration list for PBXNativeTarget "LidarViewerUITests" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				AFF34E8BBACAA5DBEF5BEC89 /* Debug */,
+				5E4CC3D9A3D82C28544E7710 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		2DA01539ECE2FE1FDC0CA557 /* Build configuration list for PBXProject "LidarViewer" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				D2F99097E1DA3D45EF4E0E3C /* Debug */,
+				6D8FD3F15A355B3C9B8F6E9D /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		6A5F60F112C19E512DC51937 /* Build configuration list for PBXNativeTarget "LidarViewer" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				E294FE938A8AD9D0D7A514DC /* Debug */,
+				727FAAE744C9508FE173C763 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		C225D2FF734AF96A5BBAD2A9 /* Build configuration list for PBXNativeTarget "LidarViewerTests" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				6CFF217A74C29A8E4A0C5287 /* Debug */,
+				6A66D7D4E45851E525C4A197 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+/* End XCConfigurationList section */
+	};
+	rootObject = 60BE00A96910E139B0C9DC57 /* Project object */;
+}

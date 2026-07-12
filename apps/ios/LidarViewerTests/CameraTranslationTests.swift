@@ -1,7 +1,7 @@
 import MetalKit
 import XCTest
 import simd
-@testable import HesaiViewer
+@testable import LidarViewer
 
 @MainActor
 final class CameraTranslationTests: XCTestCase {

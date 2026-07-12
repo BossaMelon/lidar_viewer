@@ -548,7 +548,7 @@ private:
 
 }  // namespace
 
-PYBIND11_MODULE(_p128_native, module) {
+PYBIND11_MODULE(_native, module) {
     PYBIND11_NUMPY_DTYPE(
         PointXYZIT,
         x,

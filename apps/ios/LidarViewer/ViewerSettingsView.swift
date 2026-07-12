@@ -147,7 +147,7 @@ struct ViewerSettingsView: View {
                 .disabled(draft.activeField == .none)
 
             }
-            .navigationTitle("Hesai Viewer Config")
+            .navigationTitle("Lidar Viewer Settings")
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
                 ToolbarItem(placement: .cancellationAction) {

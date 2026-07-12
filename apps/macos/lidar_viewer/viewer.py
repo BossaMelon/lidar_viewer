@@ -10,8 +10,8 @@ from time import perf_counter
 
 import numpy as np
 
-from hesai_viewer.point_cloud import PointCloud
-from hesai_viewer.pcd_writer import write_binary_pcd
+from lidar_viewer.point_cloud import PointCloud
+from lidar_viewer.pcd_writer import write_binary_pcd
 
 try:
     from PyQt5.QtCore import QEvent, QObject, QPoint, QRect, Qt, QTimer, pyqtSignal
@@ -37,7 +37,7 @@ try:
         QWidget,
     )
 except ModuleNotFoundError as exc:  # pragma: no cover - exercised through CLI tests.
-    raise RuntimeError("hesai-viewer requires PyQt5") from exc
+    raise RuntimeError("lidar-viewer requires PyQt5") from exc
 
 
 _GL = None
@@ -138,7 +138,7 @@ def _format_live_status(fps: float | None, stats: dict) -> str:
     )
 
 
-def run_live_hesai_viewer(frame_source, options: ViewerOptions) -> int:
+def run_live_lidar_viewer(frame_source, options: ViewerOptions) -> int:
     app = QApplication.instance()
     if app is None:
         QApplication.setAttribute(Qt.AA_EnableHighDpiScaling, True)
@@ -212,7 +212,7 @@ class LiveViewer(QMainWindow):
         self.dump_closing = False
         self.dump_finished.connect(self._finish_dump)
 
-        self.setWindowTitle("Hesai P128 Live Viewer")
+        self.setWindowTitle("Lidar Viewer")
         self.resize(1400, 850)
         self._init_gl_ui()
         self._init_shortcuts()
@@ -341,7 +341,7 @@ class LiveViewer(QMainWindow):
 
     def _show_config(self) -> None:
         dialog = QDialog(self)
-        dialog.setWindowTitle("Hesai Viewer Config")
+        dialog.setWindowTitle("Lidar Viewer Settings")
         dialog.setModal(False)
         dialog.shortcuts = _close_shortcuts(dialog, dialog.close)
         close_filter = _CloseKeyFilter(dialog.close, dialog)
@@ -1234,7 +1234,7 @@ def _load_gl():
         try:
             import pyqtgraph.opengl as gl
         except ModuleNotFoundError as exc:
-            raise RuntimeError("hesai-viewer requires pyqtgraph and PyOpenGL") from exc
+            raise RuntimeError("lidar-viewer requires pyqtgraph and PyOpenGL") from exc
         _GL = gl
     return _GL
 

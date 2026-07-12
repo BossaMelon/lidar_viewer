@@ -1,4 +1,4 @@
-name: HesaiViewer
+name: LidarViewer
 options:
   bundleIdPrefix: com.yuehao
   deploymentTarget:
@@ -11,52 +11,52 @@ settings:
     TARGETED_DEVICE_FAMILY: "1"
     DEVELOPMENT_TEAM: 7535N9FXDN
 targets:
-  HesaiViewer:
+  LidarViewer:
     type: application
     platform: iOS
     sources:
-      - path: HesaiViewer
+      - path: LidarViewer
     settings:
       base:
-        PRODUCT_BUNDLE_IDENTIFIER: com.yuehao.hesaiviewer
-        INFOPLIST_FILE: HesaiViewer/Info.plist
+        PRODUCT_BUNDLE_IDENTIFIER: com.yuehao.lidarviewer
+        INFOPLIST_FILE: LidarViewer/Info.plist
         GENERATE_INFOPLIST_FILE: NO
-        SWIFT_OBJC_BRIDGING_HEADER: HesaiViewer/HesaiViewer-Bridging-Header.h
+        SWIFT_OBJC_BRIDGING_HEADER: LidarViewer/LidarViewer-Bridging-Header.h
     dependencies:
       - sdk: Metal.framework
       - sdk: MetalKit.framework
-  HesaiViewerTests:
+  LidarViewerTests:
     type: bundle.unit-test
     platform: iOS
     sources:
-      - path: HesaiViewerTests
+      - path: LidarViewerTests
         excludes:
           - "Host*"
     dependencies:
-      - target: HesaiViewer
+      - target: LidarViewer
     settings:
       base:
-        PRODUCT_BUNDLE_IDENTIFIER: com.yuehao.hesaiviewer.tests
+        PRODUCT_BUNDLE_IDENTIFIER: com.yuehao.lidarviewer.tests
         GENERATE_INFOPLIST_FILE: YES
-  HesaiViewerUITests:
+  LidarViewerUITests:
     type: bundle.ui-testing
     platform: iOS
     sources:
-      - path: HesaiViewerUITests
+      - path: LidarViewerUITests
     dependencies:
-      - target: HesaiViewer
+      - target: LidarViewer
     settings:
       base:
-        PRODUCT_BUNDLE_IDENTIFIER: com.yuehao.hesaiviewer.uitests
+        PRODUCT_BUNDLE_IDENTIFIER: com.yuehao.lidarviewer.uitests
         GENERATE_INFOPLIST_FILE: YES
 schemes:
-  HesaiViewer:
+  LidarViewer:
     build:
       targets:
-        HesaiViewer: all
-        HesaiViewerTests: [test]
-        HesaiViewerUITests: [test]
+        LidarViewer: all
+        LidarViewerTests: [test]
+        LidarViewerUITests: [test]
     test:
       targets:
-        - HesaiViewerTests
-        - HesaiViewerUITests
+        - LidarViewerTests
+        - LidarViewerUITests

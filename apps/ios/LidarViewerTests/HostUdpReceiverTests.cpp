@@ -1,4 +1,4 @@
-#include "../HesaiViewer/Core/UdpReceiver.hpp"
+#include "../LidarViewer/Core/UdpReceiver.hpp"
 #include "P128PacketFixture.hpp"
 
 #include <arpa/inet.h>

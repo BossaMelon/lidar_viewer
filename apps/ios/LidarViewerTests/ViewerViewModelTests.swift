@@ -1,6 +1,6 @@
 import Foundation
 import XCTest
-@testable import HesaiViewer
+@testable import LidarViewer
 
 @MainActor
 private final class TestPointSource: PointFrameSource {

@@ -2,8 +2,8 @@ import contextlib
 import io
 import unittest
 
-from hesai_viewer.cli import build_parser, create_live_source, parse_cli_args
-from hesai_viewer.native_udp import P128NativeSource
+from lidar_viewer.cli import build_parser, create_live_source, parse_cli_args
+from lidar_viewer.native_udp import P128NativeSource
 
 
 class CliDefaultsTest(unittest.TestCase):

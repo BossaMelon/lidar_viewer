@@ -25,7 +25,7 @@ The macOS viewer is a Python application backed by a C++17 pybind11 extension.
 ```bash
 cd apps/macos
 uv sync
-uv run hesai-viewer --port 7505
+uv run lidar-viewer --port 7505
 ```
 
 The native path performs P128 packet validation, sequence checking, frame assembly, calibration, firing-time compensation, and XYZ conversion. Live frames are rendered without intentional downsampling unless `--max-points` is supplied.
@@ -45,7 +45,7 @@ The iOS app uses SwiftUI and Metal for display. P128 UDP reception and decoding 
 ```bash
 cd apps/ios
 xcodegen generate
-open HesaiViewer.xcodeproj
+open LidarViewer.xcodeproj
 ```
 
 The deployment target is iOS 17. The app listens on UDP port `7505` by default; the port is editable in Settings.
@@ -55,8 +55,8 @@ Simulator tests:
 ```bash
 cd apps/ios
 xcodebuild test \
-  -project HesaiViewer.xcodeproj \
-  -scheme HesaiViewer \
+  -project LidarViewer.xcodeproj \
+  -scheme LidarViewer \
   -destination 'platform=iOS Simulator,name=iPhone 13 Pro'
 ```
 

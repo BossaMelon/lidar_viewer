@@ -6,7 +6,7 @@ enum AppConstants {
 }
 
 @main
-struct HesaiViewerApp: App {
+struct LidarViewerApp: App {
     var body: some Scene {
         WindowGroup {
             ViewerView()

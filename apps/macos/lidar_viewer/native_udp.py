@@ -2,10 +2,10 @@ from __future__ import annotations
 
 from typing import Any
 
-from hesai_viewer.point_cloud import PointCloud
+from lidar_viewer.point_cloud import PointCloud
 
 try:
-    from hesai_viewer import _p128_native
+    from lidar_viewer import _native
 except ImportError as exc:  # pragma: no cover - exercised by CLI installation failures
     raise RuntimeError(
         "The native P128 extension is not built. Run: python setup.py build_ext --inplace"
@@ -15,7 +15,7 @@ except ImportError as exc:  # pragma: no cover - exercised by CLI installation f
 class P128NativeSource:
     def __init__(self, port: int) -> None:
         self.port = port
-        self._receiver = _p128_native.Receiver(port)
+        self._receiver = _native.Receiver(port)
 
     def start(self) -> None:
         self._receiver.start()

@@ -15,7 +15,7 @@ def build_parser() -> argparse.ArgumentParser:
 
 
 def create_live_source(args):
-    from hesai_viewer.native_udp import P128NativeSource
+    from lidar_viewer.native_udp import P128NativeSource
 
     return P128NativeSource(port=args.port)
 
@@ -29,7 +29,7 @@ def main(argv: Optional[List[str]] = None) -> int:
     args = parse_cli_args(argv)
 
     try:
-        from hesai_viewer.viewer import ViewerOptions, run_live_hesai_viewer
+        from lidar_viewer.viewer import ViewerOptions, run_live_lidar_viewer
     except RuntimeError as exc:
         print(str(exc), file=sys.stderr)
         return 1
@@ -41,7 +41,7 @@ def main(argv: Optional[List[str]] = None) -> int:
     )
 
     try:
-        return run_live_hesai_viewer(create_live_source(args), options)
+        return run_live_lidar_viewer(create_live_source(args), options)
     except KeyboardInterrupt:
         return 130
     except ValueError as exc:

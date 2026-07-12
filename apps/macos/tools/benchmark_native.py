@@ -11,7 +11,7 @@ import numpy as np
 if __package__ in (None, ""):
     sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
-from hesai_viewer import _p128_native
+from lidar_viewer import _native
 
 
 def build_parser() -> argparse.ArgumentParser:
@@ -26,7 +26,7 @@ def main() -> int:
     if args.seconds <= 0:
         raise SystemExit("--seconds must be greater than zero")
 
-    receiver = _p128_native.Receiver(args.port)
+    receiver = _native.Receiver(args.port)
     frame_points: list[int] = []
     frame_times: list[float] = []
     receiver.start()

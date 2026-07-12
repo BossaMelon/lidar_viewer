@@ -1,6 +1,6 @@
 import MetalKit
 import XCTest
-@testable import HesaiViewer
+@testable import LidarViewer
 
 @MainActor
 final class PointCloudRendererTests: XCTestCase {

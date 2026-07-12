@@ -1,5 +1,5 @@
 import XCTest
-@testable import HesaiViewer
+@testable import LidarViewer
 
 final class SettingsPreviewSessionTests: XCTestCase {
     func testPreviewAppliesDraftImmediately() {

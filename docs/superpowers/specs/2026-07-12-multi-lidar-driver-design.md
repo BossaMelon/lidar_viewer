@@ -34,12 +34,12 @@ lidar_viewer/
 ├── apps/
 │   ├── macos/
 │   │   ├── pybind/
-│   │   ├── hesai_viewer/
+│   │   ├── lidar_viewer/
 │   │   └── tests/
 │   └── ios/
-│       ├── HesaiViewer/
+│       ├── LidarViewer/
 │       ├── Bridge/
-│       └── HesaiViewerTests/
+│       └── LidarViewerTests/
 └── tools/
 ```
 

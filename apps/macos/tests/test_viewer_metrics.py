@@ -5,9 +5,9 @@ from types import SimpleNamespace
 from unittest.mock import patch
 
 import numpy as np
-from hesai_viewer import viewer as viewer_module
+from lidar_viewer import viewer as viewer_module
 
-from hesai_viewer.viewer import (
+from lidar_viewer.viewer import (
     LiveViewer,
     RollingFrameRate,
     ViewerOptions,
@@ -80,10 +80,10 @@ class RollingFrameRateTest(unittest.TestCase):
 
         viewer = Viewer()
         with (
-            patch("hesai_viewer.viewer._close_shortcuts", return_value=[]),
-            patch("hesai_viewer.viewer._CloseKeyFilter", return_value=object()),
-            patch("hesai_viewer.viewer.QShortcut", Shortcut),
-            patch("hesai_viewer.viewer.QKeySequence", side_effect=lambda key: key),
+            patch("lidar_viewer.viewer._close_shortcuts", return_value=[]),
+            patch("lidar_viewer.viewer._CloseKeyFilter", return_value=object()),
+            patch("lidar_viewer.viewer.QShortcut", Shortcut),
+            patch("lidar_viewer.viewer.QKeySequence", side_effect=lambda key: key),
         ):
             LiveViewer._init_shortcuts(viewer)
 
@@ -92,7 +92,7 @@ class RollingFrameRateTest(unittest.TestCase):
 
     def test_dump_root_uses_startup_working_directory(self):
         launch_directory = Path("/tmp/hesai-launch")
-        with patch("hesai_viewer.viewer.Path.cwd", return_value=launch_directory):
+        with patch("lidar_viewer.viewer.Path.cwd", return_value=launch_directory):
             self.assertEqual(viewer_module._default_dump_root(), launch_directory / "pcd_dumps")
 
     def test_dump_snapshots_unfiltered_current_frame_and_rejects_busy_request(self):

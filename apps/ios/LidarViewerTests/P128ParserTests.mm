@@ -1,6 +1,6 @@
 #import <XCTest/XCTest.h>
 
-#include "../HesaiViewer/Core/P128Parser.hpp"
+#include "../LidarViewer/Core/P128Parser.hpp"
 #include "P128PacketFixture.hpp"
 
 @interface P128ParserTests : XCTestCase

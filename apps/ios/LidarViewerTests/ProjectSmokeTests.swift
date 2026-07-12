@@ -1,5 +1,5 @@
 import XCTest
-@testable import HesaiViewer
+@testable import LidarViewer
 
 final class ProjectSmokeTests: XCTestCase {
     func testApplicationDefaultsMatchP128BenchSetup() {

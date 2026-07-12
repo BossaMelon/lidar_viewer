@@ -120,8 +120,8 @@ git commit -m "feat: add shared lidar driver contract"
 - Create: `core/tests/p128_fixture.hpp`
 - Create: `core/tests/p128_expected.hpp`
 - Create: `apps/macos/tests/test_p128_golden.py`
-- Create: `apps/ios/HesaiViewerTests/P128GoldenTests.mm`
-- Modify: `apps/ios/HesaiViewer.xcodeproj/project.pbxproj`
+- Create: `apps/ios/LidarViewerTests/P128GoldenTests.mm`
+- Modify: `apps/ios/LidarViewer.xcodeproj/project.pbxproj`
 - Modify: `apps/ios/project.yml`
 
 **Interfaces:**
@@ -161,9 +161,9 @@ Expected: PASS and a stable expected frame/point summary.
 
 ```bash
 cd apps/ios
-xcodebuild test -project HesaiViewer.xcodeproj -scheme HesaiViewer \
+xcodebuild test -project LidarViewer.xcodeproj -scheme LidarViewer \
   -destination 'platform=iOS Simulator,id=5D5ED413-C7B4-4F33-8A67-DAC9DB6C4399' \
-  -only-testing:HesaiViewerTests/P128GoldenTests
+  -only-testing:LidarViewerTests/P128GoldenTests
 ```
 
 Expected: PASS with the documented iOS restart behavior.
@@ -187,9 +187,9 @@ git commit -m "test: characterize p128 decoding across platforms"
 - Modify: `core/src/driver_registry.cpp`
 - Reference: `apps/macos/native/p128_native.cpp`
 - Reference: `apps/macos/native/hesai_p128.cpp`
-- Reference: `apps/ios/HesaiViewer/Core/P128Parser.cpp`
-- Reference: `apps/ios/HesaiViewer/Core/P128Converter.cpp`
-- Reference: `apps/ios/HesaiViewer/Core/FrameAssembler.cpp`
+- Reference: `apps/ios/LidarViewer/Core/P128Parser.cpp`
+- Reference: `apps/ios/LidarViewer/Core/P128Converter.cpp`
+- Reference: `apps/ios/LidarViewer/Core/FrameAssembler.cpp`
 
 **Interfaces:**
 - Produces registered driver ID `hesai-p128`.
@@ -239,9 +239,9 @@ git commit -m "feat: add shared hesai p128 driver"
 **Files:**
 - Create: `apps/macos/native/lidar_pybind.cpp`
 - Modify: `apps/macos/setup.py`
-- Modify: `apps/macos/hesai_viewer/native_udp.py`
-- Modify: `apps/macos/hesai_viewer/cli.py`
-- Modify: `apps/macos/hesai_viewer/viewer.py`
+- Modify: `apps/macos/lidar_viewer/native_udp.py`
+- Modify: `apps/macos/lidar_viewer/cli.py`
+- Modify: `apps/macos/lidar_viewer/viewer.py`
 - Create: `apps/macos/tests/test_driver_selection.py`
 - Modify: `apps/macos/tests/test_native_p128.py`
 - Delete after parity passes: `apps/macos/native/p128_native.cpp`
@@ -300,18 +300,18 @@ git commit -m "feat: select shared lidar drivers on macos"
 ### Task 5: iOS Driver Selection And Shared-Core Bridge
 
 **Files:**
-- Modify: `apps/ios/HesaiViewer/Bridge/P128Bridge.h`
-- Modify: `apps/ios/HesaiViewer/Bridge/P128Bridge.mm`
+- Modify: `apps/ios/LidarViewer/Bridge/P128Bridge.h`
+- Modify: `apps/ios/LidarViewer/Bridge/P128Bridge.mm`
 - Rename: bridge types from P128-specific names to `LidarBridge` where externally visible
-- Modify: `apps/ios/HesaiViewer/ViewerModels.swift`
-- Modify: `apps/ios/HesaiViewer/ViewerViewModel.swift`
-- Modify: `apps/ios/HesaiViewer/ViewerSettingsView.swift`
+- Modify: `apps/ios/LidarViewer/ViewerModels.swift`
+- Modify: `apps/ios/LidarViewer/ViewerViewModel.swift`
+- Modify: `apps/ios/LidarViewer/ViewerSettingsView.swift`
 - Modify: `apps/ios/project.yml`
-- Modify: `apps/ios/HesaiViewer.xcodeproj/project.pbxproj`
-- Create: `apps/ios/HesaiViewerTests/LidarDriverSelectionTests.swift`
-- Delete after parity passes: `apps/ios/HesaiViewer/Core/P128Parser.*`
-- Delete after parity passes: `apps/ios/HesaiViewer/Core/P128Converter.*`
-- Delete after parity passes: `apps/ios/HesaiViewer/Core/FrameAssembler.*`
+- Modify: `apps/ios/LidarViewer.xcodeproj/project.pbxproj`
+- Create: `apps/ios/LidarViewerTests/LidarDriverSelectionTests.swift`
+- Delete after parity passes: `apps/ios/LidarViewer/Core/P128Parser.*`
+- Delete after parity passes: `apps/ios/LidarViewer/Core/P128Converter.*`
+- Delete after parity passes: `apps/ios/LidarViewer/Core/FrameAssembler.*`
 
 **Interfaces:**
 - Consumes: shared registry and `hesai-p128` driver.
@@ -343,7 +343,7 @@ Add `../../../core/include` to header search paths and shared `.cpp` files to so
 
 ```bash
 cd apps/ios
-xcodebuild test -project HesaiViewer.xcodeproj -scheme HesaiViewer \
+xcodebuild test -project LidarViewer.xcodeproj -scheme LidarViewer \
   -destination 'platform=iOS Simulator,id=5D5ED413-C7B4-4F33-8A67-DAC9DB6C4399'
 ```
 
@@ -361,15 +361,15 @@ git commit -m "feat: select shared lidar drivers on ios"
 ### Task 6: Schema-Driven Active Field And Color Map
 
 **Files:**
-- Modify: `apps/macos/hesai_viewer/point_cloud.py`
-- Modify: `apps/macos/hesai_viewer/viewer.py`
+- Modify: `apps/macos/lidar_viewer/point_cloud.py`
+- Modify: `apps/macos/lidar_viewer/viewer.py`
 - Modify: `apps/macos/tests/test_viewer_metrics.py`
-- Modify: `apps/ios/HesaiViewer/PointCloudConfiguration.swift`
-- Modify: `apps/ios/HesaiViewer/PointCloudFrame.swift`
-- Modify: `apps/ios/HesaiViewer/ViewerSettingsView.swift`
-- Modify: `apps/ios/HesaiViewer/Metal/PointCloudShaders.metal`
-- Modify: `apps/ios/HesaiViewerTests/SettingsPreviewSessionTests.swift`
-- Modify: `apps/ios/HesaiViewerUITests/HesaiViewerUITests.swift`
+- Modify: `apps/ios/LidarViewer/PointCloudConfiguration.swift`
+- Modify: `apps/ios/LidarViewer/PointCloudFrame.swift`
+- Modify: `apps/ios/LidarViewer/ViewerSettingsView.swift`
+- Modify: `apps/ios/LidarViewer/Metal/PointCloudShaders.metal`
+- Modify: `apps/ios/LidarViewerTests/SettingsPreviewSessionTests.swift`
+- Modify: `apps/ios/LidarViewerUITests/LidarViewerUITests.swift`
 
 **Interfaces:**
 - Consumes each frame's mandatory XYZ and optional field schema.
@@ -391,7 +391,7 @@ Never inspect dtype names or fixed Swift enums to infer availability. Build menu
 
 ```bash
 cd apps/macos && uv run python -m unittest discover -s tests -v
-cd ../../apps/ios && xcodebuild test -project HesaiViewer.xcodeproj -scheme HesaiViewer \
+cd ../../apps/ios && xcodebuild test -project LidarViewer.xcodeproj -scheme LidarViewer \
   -destination 'platform=iOS Simulator,id=5D5ED413-C7B4-4F33-8A67-DAC9DB6C4399'
 ```
 
@@ -434,9 +434,9 @@ Expected: all tests pass and the relay compiles without warnings.
 
 ```bash
 cd apps/ios
-xcodebuild test -project HesaiViewer.xcodeproj -scheme HesaiViewer \
+xcodebuild test -project LidarViewer.xcodeproj -scheme LidarViewer \
   -destination 'platform=iOS Simulator,id=5D5ED413-C7B4-4F33-8A67-DAC9DB6C4399'
-xcodebuild analyze -project HesaiViewer.xcodeproj -scheme HesaiViewer \
+xcodebuild analyze -project LidarViewer.xcodeproj -scheme LidarViewer \
   -destination 'generic/platform=iOS Simulator'
 ```
 

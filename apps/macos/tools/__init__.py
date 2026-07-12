@@ -1,1 +1,1 @@
-"""Developer and runtime diagnostics for hesai-viewer."""
+"""Developer and runtime diagnostics for lidar-viewer."""

@@ -3,9 +3,9 @@ requires = ["setuptools>=75.0", "wheel", "pybind11>=2.12"]
 build-backend = "setuptools.build_meta"
 
 [project]
-name = "hesai-viewer"
+name = "lidar-viewer"
 version = "0.1.0"
-description = "Live Hesai P128 point cloud viewer"
+description = "Real-time lidar point cloud viewer for macOS"
 requires-python = ">=3.11"
 dependencies = [
     "numpy>=2.4,<2.5",
@@ -15,10 +15,10 @@ dependencies = [
 ]
 
 [project.scripts]
-hesai-viewer = "hesai_viewer.cli:main"
+lidar-viewer = "lidar_viewer.cli:main"
 
 [tool.uv]
 package = true
 
 [tool.setuptools.packages.find]
-include = ["hesai_viewer", "hesai_viewer.*"]
+include = ["lidar_viewer", "lidar_viewer.*"]
