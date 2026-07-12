@@ -1,0 +1,20 @@
+.DS_Store
+.worktrees/
+
+# Python
+.venv/
+__pycache__/
+*.py[cod]
+*.so
+build/
+*.egg-info/
+.ruff_cache/
+
+# Generated point clouds and captures
+captures/
+pcd_dumps/
+
+# Xcode
+DerivedData/
+*.xcuserstate
+xcuserdata/

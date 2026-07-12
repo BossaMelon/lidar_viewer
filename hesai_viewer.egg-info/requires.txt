@@ -1,4 +1,0 @@
-numpy<2.5,>=2.4
-PyOpenGL<4,>=3.1
-PyQt5<6,>=5.15
-pyqtgraph<0.14,>=0.13

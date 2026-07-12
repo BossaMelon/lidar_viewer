@@ -1,2 +1,0 @@
-[console_scripts]
-hesai-viewer = hesai_viewer.cli:main

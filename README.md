@@ -1,45 +1,106 @@
-# hesai-viewer
+# Lidar Viewer
 
-Live Hesai P128 / Pandar128E3X UDP point cloud viewer.
+Cross-platform real-time lidar point-cloud viewer. Hesai P128 / Pandar128E3X is the first supported sensor.
 
-## Setup
+## Repository Layout
 
-The project is managed by [uv](https://docs.astral.sh/uv/). Create the locked environment and build the C++17 extension with:
+```text
+lidar_viewer/
+├── apps/
+│   ├── macos/           # Python, PyQt, pybind11, and native P128 pipeline
+│   └── ios/             # Swift, Metal, Objective-C++ bridge, and iOS tests
+├── tools/
+│   ├── udp_forwarder/   # Live UDP relay from Mac to iPhone
+│   └── pcap_tools/      # Raw UDP PCAP replay utility
+├── docs/
+└── README.md
+```
+
+The Mac and iOS applications currently retain separate P128 C++ implementations. Their timestamp, point-layout, and sequence-restart semantics differ. Do not delete either implementation until a shared golden-PCAP differential test covers frame boundaries and point output.
+
+## macOS Viewer
+
+The macOS viewer is a Python application backed by a C++17 pybind11 extension.
 
 ```bash
-cd /Users/yuehao.wang/mb/hesai_viewer
+cd apps/macos
 uv sync
+uv run hesai-viewer --port 7505
 ```
 
-`uv sync` installs the locked Python dependencies and builds the native extension automatically. The native implementation includes P128 calibration, firing-time angle compensation, UDP validation, sequence checking, frame assembly, and XYZ conversion.
+The native path performs P128 packet validation, sequence checking, frame assembly, calibration, firing-time compensation, and XYZ conversion. Live frames are rendered without intentional downsampling unless `--max-points` is supplied.
 
-## Live Viewer
-
-The default live command matches the current bench setup:
+Diagnostics and tests:
 
 ```bash
-uv run hesai-viewer \
-  --port 7505
-```
-
-Live frames contain exactly `x`, `y`, `z`, `intensity`, and `timestamp`. The timestamp is the host UDP receive time in Unix seconds. No point limit or downsampling is enabled unless `--max-points` is explicitly supplied.
-
-The status line reports rolling display FPS, points in the latest complete frame, cumulative received packets, parse errors, and complete frames replaced before the GUI consumed them. UDP sequence gaps invalidate the affected scan instead of publishing it as complete. `UI replaced` is not a network packet-loss counter.
-
-The viewer displays every valid return sent by the lidar. P128 distance codes below 75 are protocol status values rather than points and are discarded; code 75 is the minimum valid range of 0.3 m. The current lidar is configured to emit approximately 82.8 to 278.1 degrees; changing that physical FOV requires changing the lidar configuration.
-
-## Diagnostics
-
-Run the native pipeline without the GUI:
-
-```bash
+cd apps/macos
 uv run python tools/benchmark_native.py --seconds 10
-```
-
-This prints packet rate, frame rate, per-frame point counts, block count, parse errors, GUI-frame replacements, and the effective socket receive buffer.
-
-## Tests
-
-```bash
 uv run python -m unittest discover -s tests
 ```
+
+## iOS Viewer
+
+The iOS app uses SwiftUI and Metal for display. P128 UDP reception and decoding are implemented in C++ and exposed through an Objective-C++ bridge.
+
+```bash
+cd apps/ios
+xcodegen generate
+open HesaiViewer.xcodeproj
+```
+
+The deployment target is iOS 17. The app listens on UDP port `7505` by default; the port is editable in Settings.
+
+Simulator tests:
+
+```bash
+cd apps/ios
+xcodebuild test \
+  -project HesaiViewer.xcodeproj \
+  -scheme HesaiViewer \
+  -destination 'platform=iOS Simulator,name=iPhone 13 Pro'
+```
+
+## UDP Forwarding
+
+Build the standalone relay from the repository root:
+
+```bash
+clang++ -std=c++17 -O2 -Wall -Wextra -Wpedantic \
+  tools/udp_forwarder/forward_udp.cpp \
+  -o /tmp/lidar-forward-udp
+```
+
+Forward Mac UDP port `7505` to the iPhone's UDP port `7505`:
+
+```bash
+/tmp/lidar-forward-udp <iphone-ip> 7505 7505
+```
+
+Stop it with `Ctrl+C`.
+
+## PCAP Replay
+
+```bash
+python3 tools/pcap_tools/replay_pcap.py captures/p128_live.pcap \
+  --host <iphone-ip> \
+  --port 7505 \
+  --bind-ip <mac-lan-ip>
+```
+
+Run the PCAP utility tests:
+
+```bash
+python3 -m unittest discover -s tools/pcap_tools -p 'test_*.py'
+```
+
+## Shared Core Roadmap
+
+Before extracting a common decoder, add a golden-PCAP differential test that compares both applications after timestamp normalization:
+
+- packet acceptance and sequence handling;
+- scan boundaries and block counts;
+- point counts and intensity;
+- XYZ within a defined tolerance;
+- ring, distance, azimuth, and elevation where available.
+
+Once those contracts agree, move protocol parsing, calibration, XYZ conversion, and frame assembly into a platform-neutral `core/`. Keep pybind11, Objective-C++, UI rendering, and application lifecycle code in their platform directories.
