@@ -56,7 +56,7 @@ struct DriverInfo {
     DriverId id;
     std::string_view vendor;
     std::string_view model;
-    std::span<const FieldDescriptor> fields;
+    const std::vector<FieldDescriptor>& fields;
 };
 
 class LidarDriver {
