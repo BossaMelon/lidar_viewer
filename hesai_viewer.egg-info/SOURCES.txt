@@ -4,6 +4,7 @@ setup.py
 hesai_viewer/__init__.py
 hesai_viewer/cli.py
 hesai_viewer/native_udp.py
+hesai_viewer/pcd_writer.py
 hesai_viewer/point_cloud.py
 hesai_viewer/viewer.py
 hesai_viewer.egg-info/PKG-INFO
@@ -17,4 +18,5 @@ native/p128_native.cpp
 tests/test_benchmark_native.py
 tests/test_cli.py
 tests/test_native_p128.py
+tests/test_pcd_writer.py
 tests/test_viewer_metrics.py

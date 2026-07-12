@@ -1,6 +1,11 @@
 import unittest
+from datetime import datetime
+from pathlib import Path
+from types import SimpleNamespace
+from unittest.mock import patch
 
 import numpy as np
+from hesai_viewer import viewer as viewer_module
 
 from hesai_viewer.viewer import (
     LiveViewer,
@@ -16,6 +21,226 @@ from hesai_viewer.viewer import (
 
 
 class RollingFrameRateTest(unittest.TestCase):
+    def test_dump_filename_has_no_hesai_prefix(self):
+        path = viewer_module._next_dump_path(
+            Path("/tmp/pcd_dumps"),
+            datetime(2026, 7, 11, 14, 30, 52, 381000),
+        )
+
+        self.assertEqual(path.name, "20260711_143052_381.pcd")
+
+    def test_all_viewer_shortcuts_use_the_same_window_shortcut_registration_as_c(self):
+        class Signal:
+            def connect(self, callback):
+                self.callback = callback
+
+        class Shortcut:
+            created = []
+
+            def __init__(self, sequence, _parent):
+                self.sequence = sequence
+                self.activated = Signal()
+                self.context = None
+                self.created.append(self)
+
+            def setContext(self, context):
+                self.context = context
+
+        class Widget:
+            def installEventFilter(self, _filter):
+                pass
+
+        class Viewer:
+            shortcuts = []
+            gl_view = Widget()
+
+            def installEventFilter(self, _filter):
+                pass
+
+            def close(self):
+                pass
+
+            def _show_config(self):
+                pass
+
+            def _adjust_point_size(self, _delta):
+                pass
+
+            def _reset_view(self):
+                pass
+
+            def _toggle_info(self):
+                pass
+
+            def _toggle_playback(self):
+                pass
+
+            def _dump_current_frame(self):
+                pass
+
+        viewer = Viewer()
+        with (
+            patch("hesai_viewer.viewer._close_shortcuts", return_value=[]),
+            patch("hesai_viewer.viewer._CloseKeyFilter", return_value=object()),
+            patch("hesai_viewer.viewer.QShortcut", Shortcut),
+            patch("hesai_viewer.viewer.QKeySequence", side_effect=lambda key: key),
+        ):
+            LiveViewer._init_shortcuts(viewer)
+
+        self.assertEqual([shortcut.sequence for shortcut in Shortcut.created], ["c", "+", "=", "-", "r", "i", "Space", "d"])
+        self.assertTrue(all(shortcut.context == viewer_module.Qt.WindowShortcut for shortcut in Shortcut.created))
+
+    def test_dump_root_uses_startup_working_directory(self):
+        launch_directory = Path("/tmp/hesai-launch")
+        with patch("hesai_viewer.viewer.Path.cwd", return_value=launch_directory):
+            self.assertEqual(viewer_module._default_dump_root(), launch_directory / "pcd_dumps")
+
+    def test_dump_snapshots_unfiltered_current_frame_and_rejects_busy_request(self):
+        dtype = np.dtype(
+            [
+                ("x", np.float32),
+                ("y", np.float32),
+                ("z", np.float32),
+                ("intensity", np.uint8),
+                ("timestamp", np.float64),
+                ("ring", np.uint16),
+                ("distance", np.float32),
+                ("azimuth", np.float32),
+                ("elevation", np.float32),
+            ]
+        )
+
+        class Future:
+            def add_done_callback(self, callback):
+                self.callback = callback
+
+        class Executor:
+            def submit(self, *args):
+                self.submitted = args
+                return Future()
+
+        class Viewer:
+            def __init__(self):
+                self.current_point_cloud = SimpleNamespace(points=np.zeros(3, dtype=dtype))
+                self.visible_points = self.current_point_cloud.points[:1]
+                self.dump_in_progress = False
+                self.dump_root = Path("/tmp/output/pcd_dumps")
+                self.dump_executor = Executor()
+                self.statuses = []
+
+            def _set_dump_status(self, status):
+                self.statuses.append(status)
+
+            def _emit_dump_result(self, _path, _future):
+                pass
+
+        viewer = Viewer()
+        LiveViewer._dump_current_frame(viewer)
+
+        writer, path, snapshot = viewer.dump_executor.submitted
+        self.assertIs(writer, viewer_module.write_binary_pcd)
+        self.assertEqual(path.parent, viewer.dump_root)
+        self.assertEqual(len(snapshot), 3)
+        self.assertIsNot(snapshot, viewer.current_point_cloud.points)
+        viewer.current_point_cloud.points["x"] = 99.0
+        self.assertTrue(np.all(snapshot["x"] == 0.0))
+
+        LiveViewer._dump_current_frame(viewer)
+        self.assertEqual(viewer.statuses[-1], "Dump busy")
+
+    def test_dump_status_is_preserved_in_info_text(self):
+        class Label:
+            def __init__(self):
+                self.text = ""
+
+            def setText(self, text):
+                self.text = text
+
+            def show(self):
+                pass
+
+            def hide(self):
+                pass
+
+        class Viewer:
+            fps_label = Label()
+            frame_source = object()
+            dump_status = "Saved hesai_test.pcd"
+            info_visible = True
+
+            def _position_fps_label(self):
+                pass
+
+        viewer = Viewer()
+        LiveViewer._set_fps_text(viewer, 20.0)
+        self.assertIn("FPS: 20.0", viewer.fps_label.text)
+        self.assertIn("Saved hesai_test.pcd", viewer.fps_label.text)
+
+    def test_space_toggles_live_playback(self):
+        class Timer:
+            def __init__(self, active):
+                self.active = active
+                self.started_with = None
+
+            def isActive(self):
+                return self.active
+
+            def stop(self):
+                self.active = False
+
+            def start(self, interval):
+                self.active = True
+                self.started_with = interval
+
+        class Viewer:
+            options = ViewerOptions(fps=20)
+
+        viewer = Viewer()
+        viewer.timer = Timer(True)
+        LiveViewer._toggle_playback(viewer)
+        self.assertFalse(viewer.timer.isActive())
+
+        LiveViewer._toggle_playback(viewer)
+        self.assertTrue(viewer.timer.isActive())
+        self.assertEqual(viewer.timer.started_with, 50)
+
+    def test_paused_selection_passes_all_fields_to_inspector(self):
+        dtype = np.dtype(
+            [
+                ("x", np.float32),
+                ("y", np.float32),
+                ("z", np.float32),
+                ("intensity", np.uint8),
+                ("timestamp", np.float64),
+                ("ring", np.uint16),
+                ("distance", np.float32),
+                ("azimuth", np.float32),
+                ("elevation", np.float32),
+            ]
+        )
+
+        class Timer:
+            def isActive(self):
+                return False
+
+        class Viewer:
+            timer = Timer()
+            visible_xyz = np.ones((2, 3), dtype=np.float32)
+            visible_points = np.zeros(2, dtype=dtype)
+
+            def _screen_selection_mask(self, _rect):
+                return np.array([True, False])
+
+            def pointcloud_inspect_window(self, title, points):
+                self.inspected = (title, points)
+
+        viewer = Viewer()
+        LiveViewer.handle_select(viewer, object())
+
+        self.assertEqual(viewer.inspected[0], "Point Inspect")
+        self.assertEqual(viewer.inspected[1].dtype.names, dtype.names)
+        self.assertEqual(len(viewer.inspected[1]), 1)
+
     def test_point_size_shortcut_uses_half_point_steps(self):
         class Viewer:
             pointcloud_config = {"size": 2.0}
@@ -67,7 +292,7 @@ class RollingFrameRateTest(unittest.TestCase):
 
         LiveViewer._reset_view(viewer)
 
-        self.assertEqual(viewer.gl_view.positions, [{"distance": 100, "elevation": 70, "azimuth": -90}])
+        self.assertEqual(viewer.gl_view.positions, [{"distance": 10, "elevation": 70, "azimuth": -90}])
 
     def test_info_toggle_hides_and_restores_overlays(self):
         class Widget:
@@ -244,10 +469,10 @@ class RollingFrameRateTest(unittest.TestCase):
         self.assertEqual(viewer.gl_view.positions, [{"distance": 5.0}])
         np.testing.assert_array_equal(viewer.visible_xyz, far_frame)
 
-    def test_initial_live_frame_only_exposes_xyzit_fields(self):
+    def test_initial_live_frame_exposes_complete_point_fields(self):
         self.assertEqual(
             _empty_point_cloud().points.dtype.names,
-            ("x", "y", "z", "intensity", "timestamp"),
+            ("x", "y", "z", "intensity", "timestamp", "ring", "distance", "azimuth", "elevation"),
         )
 
     def test_timestamp_visualization_uses_frame_relative_seconds(self):

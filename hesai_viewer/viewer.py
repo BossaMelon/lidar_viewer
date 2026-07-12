@@ -2,12 +2,16 @@ from __future__ import annotations
 
 import signal
 from collections import deque
+from concurrent.futures import Future, ThreadPoolExecutor
 from dataclasses import dataclass, replace
+from datetime import datetime
+from pathlib import Path
 from time import perf_counter
 
 import numpy as np
 
 from hesai_viewer.point_cloud import PointCloud
+from hesai_viewer.pcd_writer import write_binary_pcd
 
 try:
     from PyQt5.QtCore import QEvent, QObject, QPoint, QRect, Qt, QTimer, pyqtSignal
@@ -171,6 +175,8 @@ def _install_sigint_handler(app: QApplication) -> None:
 
 
 class LiveViewer(QMainWindow):
+    dump_finished = pyqtSignal(object, object)
+
     def __init__(self, options: ViewerOptions, frame_source) -> None:
         super().__init__()
         self.options = options
@@ -199,6 +205,12 @@ class LiveViewer(QMainWindow):
         self.timer = QTimer(self)
         self.timer.timeout.connect(self._poll_live_frame)
         self.shortcuts: list[QShortcut] = []
+        self.dump_root = _default_dump_root()
+        self.dump_executor = ThreadPoolExecutor(max_workers=1, thread_name_prefix="pcd-dump")
+        self.dump_in_progress = False
+        self.dump_status = ""
+        self.dump_closing = False
+        self.dump_finished.connect(self._finish_dump)
 
         self.setWindowTitle("Hesai P128 Live Viewer")
         self.resize(1400, 850)
@@ -259,6 +271,8 @@ class LiveViewer(QMainWindow):
             ("-", lambda: self._adjust_point_size(-0.5)),
             ("r", self._reset_view),
             ("i", self._toggle_info),
+            ("Space", self._toggle_playback),
+            ("d", self._dump_current_frame),
         ):
             shortcut = QShortcut(QKeySequence(key), self)
             shortcut.setContext(Qt.WindowShortcut)
@@ -270,7 +284,7 @@ class LiveViewer(QMainWindow):
         self._apply_config({"pointcloud_only": {**self.pointcloud_config, "size": point_size}})
 
     def _reset_view(self) -> None:
-        self.gl_view.setCameraPosition(distance=100, elevation=70, azimuth=-90)
+        self.gl_view.setCameraPosition(distance=10, elevation=70, azimuth=-90)
 
     def _toggle_info(self) -> None:
         self.info_visible = not self.info_visible
@@ -280,6 +294,46 @@ class LiveViewer(QMainWindow):
             return
         self.fps_label.show()
         self._render_current_frame()
+
+    def _toggle_playback(self) -> None:
+        if self.timer.isActive():
+            self.timer.stop()
+            return
+        self.timer.start(int(1000 / max(1, self.options.fps)))
+
+    def _dump_current_frame(self) -> None:
+        if self.dump_in_progress:
+            self._set_dump_status("Dump busy")
+            return
+        if self.current_point_cloud is None or len(self.current_point_cloud.points) == 0:
+            self._set_dump_status("No point cloud to dump")
+            return
+
+        snapshot = self.current_point_cloud.points.copy()
+        path = _next_dump_path(self.dump_root)
+        self.dump_in_progress = True
+        self._set_dump_status(f"Dumping {path.name}...")
+        future = self.dump_executor.submit(write_binary_pcd, path, snapshot)
+        future.add_done_callback(lambda completed: self._emit_dump_result(path, completed))
+
+    def _emit_dump_result(self, path: Path, future: Future) -> None:
+        if self.dump_closing:
+            return
+        try:
+            self.dump_finished.emit(path, future.exception())
+        except RuntimeError:
+            pass
+
+    def _finish_dump(self, path: Path, error: BaseException | None) -> None:
+        self.dump_in_progress = False
+        if error is None:
+            self._set_dump_status(f"Saved {path.name}")
+        else:
+            self._set_dump_status(f"Dump failed: {error}")
+
+    def _set_dump_status(self, status: str) -> None:
+        self.dump_status = status
+        self._set_fps_text(self.actual_fps)
 
     def _load_initial_frame(self) -> None:
         self.current_point_cloud = _empty_point_cloud()
@@ -596,6 +650,9 @@ class LiveViewer(QMainWindow):
             text = _format_live_status(fps, self.frame_source.stats())
         else:
             text = "FPS: --" if fps is None else f"FPS: {fps:.1f}"
+        dump_status = getattr(self, "dump_status", "")
+        if dump_status:
+            text = f"{text}\n{dump_status}"
         self.fps_label.setText(text)
         self._position_fps_label()
         if self.info_visible:
@@ -618,6 +675,11 @@ class LiveViewer(QMainWindow):
             event.accept()
             return
         super().keyPressEvent(event)
+
+    def closeEvent(self, event) -> None:
+        self.dump_closing = True
+        self.dump_executor.shutdown(wait=False, cancel_futures=True)
+        super().closeEvent(event)
 
     def _poll_live_frame(self) -> None:
         point_cloud = self.frame_source.latest_frame()
@@ -789,10 +851,30 @@ def _empty_point_cloud() -> PointCloud:
                 ("z", np.float32),
                 ("intensity", np.uint8),
                 ("timestamp", np.float64),
+                ("ring", np.uint16),
+                ("distance", np.float32),
+                ("azimuth", np.float32),
+                ("elevation", np.float32),
             ]
         ),
     )
     return PointCloud(points)
+
+
+def _default_dump_root() -> Path:
+    return Path.cwd() / "pcd_dumps"
+
+
+def _next_dump_path(root: Path, now: datetime | None = None) -> Path:
+    timestamp = now or datetime.now()
+    milliseconds = timestamp.microsecond // 1000
+    stem = f"{timestamp:%Y%m%d_%H%M%S}_{milliseconds:03d}"
+    candidate = root / f"{stem}.pcd"
+    suffix = 1
+    while candidate.exists():
+        candidate = root / f"{stem}_{suffix}.pcd"
+        suffix += 1
+    return candidate
 
 
 def _xyz_points(points: np.ndarray) -> np.ndarray:
