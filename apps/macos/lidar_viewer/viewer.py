@@ -104,6 +104,7 @@ class ViewerOptions:
     fps: int = 20
     point_size: float = 2.0
     max_points: int | None = None
+    duration_seconds: float | None = None
 
 
 class RollingFrameRate:
@@ -127,9 +128,13 @@ class RollingFrameRate:
 
 def _format_live_status(fps: float | None, stats: dict) -> str:
     fps_text = "--" if fps is None else f"{fps:.1f}"
+    slot_text = ""
+    if int(stats.get("latest_frame_slots", 0)):
+        slot_text = f" | Slots: {int(stats['latest_frame_slots']):,}"
     return (
         f"FPS: {fps_text}"
         f" | Points: {int(stats.get('latest_frame_points', 0)):,}"
+        f"{slot_text}"
         f" | Packets: {int(stats.get('received_packets', 0)):,}\n"
         f"Seq gaps: {int(stats.get('sequence_gaps', 0)):,}"
         f" | Dropped scans: {int(stats.get('dropped_incomplete_frames', 0)):,}"
@@ -139,6 +144,8 @@ def _format_live_status(fps: float | None, stats: dict) -> str:
 
 
 def run_live_lidar_viewer(frame_source, options: ViewerOptions) -> int:
+    if options.duration_seconds is not None and options.duration_seconds <= 0:
+        raise ValueError("duration_seconds must be greater than zero")
     app = QApplication.instance()
     if app is None:
         QApplication.setAttribute(Qt.AA_EnableHighDpiScaling, True)
@@ -147,6 +154,12 @@ def run_live_lidar_viewer(frame_source, options: ViewerOptions) -> int:
     _install_sigint_handler(app)
     viewer = LiveViewer(options, frame_source)
     _activate_live_viewer(viewer, frame_source)
+    if options.duration_seconds is not None:
+        def auto_close() -> None:
+            app.closeAllWindows()
+            app.quit()
+
+        QTimer.singleShot(max(1, round(options.duration_seconds * 1000)), auto_close)
     try:
         exit_code = app.exec_()
     finally:

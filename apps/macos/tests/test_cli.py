@@ -13,7 +13,9 @@ class CliDefaultsTest(unittest.TestCase):
         args = parser.parse_args([])
 
         self.assertEqual(args.port, 7505)
+        self.assertEqual(args.lidar, "p128")
         self.assertIsNone(args.max_points)
+        self.assertIsNone(args.duration)
         self.assertFalse(hasattr(args, "bind_ip"))
         self.assertFalse(hasattr(args, "lidar_ip"))
 
@@ -35,6 +37,20 @@ class CliDefaultsTest(unittest.TestCase):
                 parse_cli_args(["live"])
             with self.assertRaises(SystemExit):
                 parse_cli_args(["unknown-mode"])
+
+    def test_et30x_requires_laser_acknowledgement_and_correction(self):
+        args = build_parser().parse_args(["--lidar", "et30x"])
+        with self.assertRaisesRegex(ValueError, "acknowledge-laser"):
+            create_live_source(args)
+
+        args = build_parser().parse_args(["--lidar", "et30x", "--acknowledge-laser"])
+        with self.assertRaisesRegex(ValueError, "correction"):
+            create_live_source(args)
+
+    def test_duration_is_parsed_for_bounded_live_validation(self):
+        args = parse_cli_args(["--duration", "15"])
+
+        self.assertEqual(args.duration, 15.0)
 
 
 if __name__ == "__main__":

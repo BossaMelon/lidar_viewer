@@ -38,6 +38,33 @@ uv run python tools/benchmark_native.py --seconds 10
 uv run python -m unittest discover -s tests
 ```
 
+### ET30X on macOS
+
+ET30X uses the same native PyQt/OpenGL window and interactions as P128.  Its
+AUTOSAR NM, SOME/IP-SD, Active/Standby control, complete-frame assembly, and ACL
+conversion come from the separately installable `et30x-adapter` package.
+
+For this workspace, install the adapter into the Mac viewer environment once:
+
+```bash
+cd apps/macos
+uv pip install --python .venv/bin/python -e ../../../hesai/et30x_adapter
+```
+
+Then launch the native Mac window:
+
+```bash
+.venv/bin/lidar-viewer \
+  --lidar et30x \
+  --acknowledge-laser \
+  --correction ../../../hesai/et30x/corrections/ET30X_3cce15020217_acl.dat
+```
+
+The viewer does not change VLANs, routes, DNS, or existing Mac network-service
+settings. Closing the window requests an orderly runtime stop and sends the
+ET30X Standby fallback before the process exits. P128 remains the default when
+`--lidar` is omitted.
+
 ## iOS Viewer
 
 The iOS app uses SwiftUI and Metal for display. P128 UDP reception and decoding are implemented in C++ and exposed through an Objective-C++ bridge.
