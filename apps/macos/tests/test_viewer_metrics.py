@@ -399,6 +399,46 @@ class RollingFrameRateTest(unittest.TestCase):
             "Seq gaps: 4 | Dropped scans: 5 | Parse errors: 2 | UI replaced: 3",
         )
 
+    def test_runtime_failure_is_displayed_and_exits_nonzero(self):
+        class Source:
+            def stats(self):
+                return {"runtime_error": "bind failed"}
+
+            def latest_frame(self):
+                raise AssertionError("runtime failure must be handled before polling frames")
+
+        class Timer:
+            stopped = False
+
+            def stop(self):
+                self.stopped = True
+
+        class App:
+            exit_code = None
+
+            def exit(self, code):
+                self.exit_code = code
+
+        class Viewer:
+            frame_source = Source()
+            timer = Timer()
+            actual_fps = None
+            runtime_error = None
+            rendered_error = None
+
+            def _set_fps_text(self, _fps):
+                self.rendered_error = self.frame_source.stats()["runtime_error"]
+
+        viewer = Viewer()
+        app = App()
+        with patch("lidar_viewer.viewer.QApplication.instance", return_value=app):
+            LiveViewer._poll_live_frame(viewer)
+
+        self.assertEqual(viewer.runtime_error, "bind failed")
+        self.assertEqual(viewer.rendered_error, "bind failed")
+        self.assertTrue(viewer.timer.stopped)
+        self.assertEqual(app.exit_code, 1)
+
     def test_live_viewer_is_shown_before_receiver_starts(self):
         events = []
 

@@ -1,8 +1,9 @@
 import contextlib
 import io
 import unittest
+from unittest.mock import patch
 
-from lidar_viewer.cli import build_parser, create_live_source, parse_cli_args
+from lidar_viewer.cli import build_parser, create_live_source, main, parse_cli_args
 from lidar_viewer.native_udp import P128NativeSource
 
 
@@ -59,6 +60,20 @@ class CliDefaultsTest(unittest.TestCase):
         self.assertTrue(args.network_check)
         self.assertIsNone(args.correction)
         self.assertFalse(args.acknowledge_laser)
+
+    def test_runtime_failure_returns_nonzero_and_is_printed(self):
+        with (
+            patch("lidar_viewer.cli.create_live_source", return_value=object()),
+            patch(
+                "lidar_viewer.viewer.run_live_lidar_viewer",
+                side_effect=RuntimeError("ET30X runtime failed: bind failed"),
+            ),
+            contextlib.redirect_stderr(io.StringIO()) as stderr,
+        ):
+            result = main([])
+
+        self.assertEqual(result, 1)
+        self.assertIn("ET30X runtime failed: bind failed", stderr.getvalue())
 
 
 if __name__ == "__main__":

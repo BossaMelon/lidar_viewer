@@ -22,18 +22,28 @@ vlan2: flags=8843<UP,BROADCAST,RUNNING,SIMPLEX,MULTICAST> mtu 1500
 \tstatus: active
 """
 
+VALID_ROUTE_INTERFACES = {
+    "10.127.2.23": "vlan0",
+    "10.23.2.23": "vlan1",
+    "10.24.2.23": "vlan2",
+}
+
+
+def valid_run(command):
+    if command == ("/sbin/ifconfig", "-a"):
+        return VALID_IFCONFIG
+    if command[:3] == ("/sbin/route", "-n", "get"):
+        return f"   interface: {VALID_ROUTE_INTERFACES[command[3]]}\n"
+    raise AssertionError(command)
+
 
 class ET30XNetworkTests(unittest.TestCase):
     def test_valid_vlan_interfaces_are_accepted(self):
-        def run(command):
-            self.assertEqual(command, ("/sbin/ifconfig", "-a"))
-            return VALID_IFCONFIG
-
         state = check_et30x_network(
             nm_host_ip="10.127.2.101",
             control_host_ip="10.23.2.101",
             pointcloud_host_ip="10.24.2.101",
-            run=run,
+            run=valid_run,
         )
 
         self.assertEqual(state.parent, "en11")
@@ -89,6 +99,38 @@ en11: flags=8843<UP,BROADCAST,RUNNING,SIMPLEX,MULTICAST> mtu 1500
         self.assertEqual(interfaces["vlan2"].vlan_id, 24)
         self.assertEqual(interfaces["vlan2"].parent, "en11")
         self.assertTrue(interfaces["vlan2"].active)
+        self.assertEqual(dict(interfaces["vlan2"].ipv4_prefixes)["10.24.2.101"], 24)
+
+    def test_wrong_prefix_is_rejected_before_active_control(self):
+        wrong_prefix = VALID_IFCONFIG.replace("netmask 0xffffff00", "netmask 0xffffffff")
+
+        with self.assertRaises(RuntimeError) as raised:
+            check_et30x_network(
+                nm_host_ip="10.127.2.101",
+                control_host_ip="10.23.2.101",
+                pointcloud_host_ip="10.24.2.101",
+                run=lambda command: wrong_prefix if command == ("/sbin/ifconfig", "-a") else "",
+            )
+
+        self.assertIn("uses /32, expected /24", str(raised.exception))
+
+    def test_radar_route_must_use_matching_vlan(self):
+        def run(command):
+            if command == ("/sbin/ifconfig", "-a"):
+                return VALID_IFCONFIG
+            if command[:3] == ("/sbin/route", "-n", "get"):
+                return "   interface: en11\n"
+            raise AssertionError(command)
+
+        with self.assertRaises(RuntimeError) as raised:
+            check_et30x_network(
+                nm_host_ip="10.127.2.101",
+                control_host_ip="10.23.2.101",
+                pointcloud_host_ip="10.24.2.101",
+                run=run,
+            )
+
+        self.assertIn("radar 10.23.2.23 routes via en11, expected vlan1", str(raised.exception))
 
     def test_inactive_existing_vlans_do_not_suggest_recreation(self):
         inactive = VALID_IFCONFIG.replace("status: active", "status: inactive")

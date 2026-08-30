@@ -132,5 +132,5 @@ class ET30XFrameSource:
         try:
             assert self._runtime is not None
             self._runtime.run()
-        except RuntimeError as exc:
+        except Exception as exc:
             self._runtime_error = str(exc)

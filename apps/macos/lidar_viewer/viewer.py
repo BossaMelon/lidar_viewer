@@ -131,7 +131,7 @@ def _format_live_status(fps: float | None, stats: dict) -> str:
     slot_text = ""
     if int(stats.get("latest_frame_slots", 0)):
         slot_text = f" | Slots: {int(stats['latest_frame_slots']):,}"
-    return (
+    text = (
         f"FPS: {fps_text}"
         f" | Points: {int(stats.get('latest_frame_points', 0)):,}"
         f"{slot_text}"
@@ -141,6 +141,10 @@ def _format_live_status(fps: float | None, stats: dict) -> str:
         f" | Parse errors: {int(stats.get('parse_errors', 0)):,}"
         f" | UI replaced: {int(stats.get('replaced_display_frames', 0)):,}"
     )
+    runtime_error = stats.get("runtime_error")
+    if runtime_error:
+        text = f"{text}\nRuntime error: {runtime_error}"
+    return text
 
 
 def run_live_lidar_viewer(frame_source, options: ViewerOptions) -> int:
@@ -164,6 +168,11 @@ def run_live_lidar_viewer(frame_source, options: ViewerOptions) -> int:
         exit_code = app.exec_()
     finally:
         frame_source.stop()
+    runtime_error = getattr(viewer, "runtime_error", None)
+    if not runtime_error and hasattr(frame_source, "stats"):
+        runtime_error = frame_source.stats().get("runtime_error")
+    if runtime_error:
+        raise RuntimeError(f"ET30X runtime failed: {runtime_error}")
     return 130 if getattr(app, "_viewer_interrupted", False) else exit_code
 
 
@@ -212,6 +221,7 @@ class LiveViewer(QMainWindow):
         self.color_legend = None
         self.fps_meter = RollingFrameRate()
         self.actual_fps: float | None = None
+        self.runtime_error: str | None = None
         self.info_visible = True
         self.scatter_item = None
         self.child_windows: list[QDialog] = []
@@ -695,6 +705,16 @@ class LiveViewer(QMainWindow):
         super().closeEvent(event)
 
     def _poll_live_frame(self) -> None:
+        if hasattr(self.frame_source, "stats"):
+            runtime_error = self.frame_source.stats().get("runtime_error")
+            if runtime_error:
+                self.runtime_error = str(runtime_error)
+                self.timer.stop()
+                self._set_fps_text(self.actual_fps)
+                app = QApplication.instance()
+                if app is not None:
+                    app.exit(1)
+                return
         point_cloud = self.frame_source.latest_frame()
         if point_cloud is None:
             return

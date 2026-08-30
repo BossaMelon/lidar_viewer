@@ -80,6 +80,11 @@ class FakeRuntime:
         self.stopped = True
 
 
+class FailingRuntime(FakeRuntime):
+    def run(self):
+        raise RuntimeError("bind failed")
+
+
 class ET30XSourceTests(unittest.TestCase):
     def setUp(self):
         FakeStream.instances.clear()
@@ -121,6 +126,20 @@ class ET30XSourceTests(unittest.TestCase):
         self.assertTrue(stream.closed)
         self.assertEqual(source.stats()["completed_frames"], 1)
         self.assertEqual(source.stats()["latest_frame_points"], 2)
+
+    def test_runtime_failure_is_exposed_in_stats(self):
+        self.adapter.ET30XRuntime = FailingRuntime
+        source = ET30XFrameSource(
+            correction_path=Path("device.acl"),
+            adapter=self.adapter,
+        )
+
+        source.start()
+        source._thread.join(timeout=1)
+
+        self.assertEqual(source.stats()["runtime_error"], "bind failed")
+        source.stop()
+        self.assertEqual(source.stats()["runtime_error"], "bind failed")
 
 
 if __name__ == "__main__":
