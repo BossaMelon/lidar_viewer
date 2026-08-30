@@ -44,6 +44,19 @@ ET30X uses the same native PyQt/OpenGL window and interactions as P128.  Its
 AUTOSAR NM, SOME/IP-SD, Active/Standby control, complete-frame assembly, and ACL
 conversion come from the separately installable `et30x-adapter` package.
 
+The radar-facing Ethernet must expose real 802.1Q VLAN interfaces, not three
+untagged aliases on the parent device. Validate the setup without sending
+Active control:
+
+```bash
+.venv/bin/lidar-viewer --lidar et30x --network-check
+```
+
+Normal ET30X startup performs the same preflight before creating sockets. A
+failed check prints the detected parent Ethernet device and copyable temporary
+`ifconfig` commands, but the viewer never runs `sudo` or changes macOS network
+settings itself.
+
 For this workspace, install the adapter into the Mac viewer environment once:
 
 ```bash

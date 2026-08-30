@@ -16,6 +16,7 @@ class CliDefaultsTest(unittest.TestCase):
         self.assertEqual(args.lidar, "p128")
         self.assertIsNone(args.max_points)
         self.assertIsNone(args.duration)
+        self.assertFalse(args.network_check)
         self.assertFalse(hasattr(args, "bind_ip"))
         self.assertFalse(hasattr(args, "lidar_ip"))
 
@@ -51,6 +52,13 @@ class CliDefaultsTest(unittest.TestCase):
         args = parse_cli_args(["--duration", "15"])
 
         self.assertEqual(args.duration, 15.0)
+
+    def test_et30x_network_check_does_not_require_runtime_inputs(self):
+        args = parse_cli_args(["--lidar", "et30x", "--network-check"])
+
+        self.assertTrue(args.network_check)
+        self.assertIsNone(args.correction)
+        self.assertFalse(args.acknowledge_laser)
 
 
 if __name__ == "__main__":

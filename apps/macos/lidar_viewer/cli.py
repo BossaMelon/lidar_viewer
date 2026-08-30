@@ -18,6 +18,11 @@ def build_parser() -> argparse.ArgumentParser:
     parser.add_argument("--nm-host-ip", default="10.127.2.101")
     parser.add_argument("--control-host-ip", default="10.23.2.101")
     parser.add_argument("--pointcloud-host-ip", default="10.24.2.101")
+    parser.add_argument(
+        "--network-check",
+        action="store_true",
+        help="validate ET30X VLAN interfaces and exit without activating the lidar",
+    )
     return parser
 
 
@@ -48,6 +53,24 @@ def parse_cli_args(argv: Optional[List[str]] = None):
 def main(argv: Optional[List[str]] = None) -> int:
     parser = build_parser()
     args = parse_cli_args(argv)
+
+    if args.network_check and args.lidar != "et30x":
+        parser.error("--network-check requires --lidar et30x")
+    if args.lidar == "et30x":
+        from lidar_viewer.et30x_network import check_et30x_network
+
+        try:
+            network_state = check_et30x_network(
+                nm_host_ip=args.nm_host_ip,
+                control_host_ip=args.control_host_ip,
+                pointcloud_host_ip=args.pointcloud_host_ip,
+            )
+        except RuntimeError as exc:
+            print(str(exc), file=sys.stderr)
+            return 2
+        if args.network_check:
+            print(network_state.summary())
+            return 0
 
     try:
         from lidar_viewer.viewer import ViewerOptions, run_live_lidar_viewer
